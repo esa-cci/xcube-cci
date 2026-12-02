@@ -1196,7 +1196,7 @@ class CciOdp:
         if overlaps[best] > pd.Timedelta(0):
             return feature_list[best][_FEATURE_URL]
         request_center = start + ((end - start) / 2)
-        _MAX_DIST = pd.Timedelta(3650, "D")
+        _MAX_DIST = pd.Timedelta(36500, "D")
         distances_to_center = [
             _MAX_DIST if f[_FEATURE_END_TIME] > f[_FEATURE_START_TIME] or f[_FEATURE_END_TIME] == end
             else abs(f[_FEATURE_START_TIME] +
