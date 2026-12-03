@@ -6,7 +6,6 @@
   [#75](https://github.com/dcs4cop/xcube-cci/issues/75)
 * Improved determination of coordinates [#77](https://github.com/dcs4cop/xcube-cci/issues/77)
 
-
 ## Changes in 0.14.2
 
 * Avoid redundant requests to the open data portal, 
