@@ -67,7 +67,7 @@ class CciCdcTest(unittest.TestCase):
             endDate="1972-12-12T23:59:59",
         )
         with patch.object(odp, "_fetch_opensearch_feature_list", side_effect=fetch):
-            self.assertEqual(urls[1], asyncio.run(odp._get_opendap_url(None, request)))
+            self.assertEqual(urls[1], asyncio.run(odp._get_data_url(None, request, ".nc")))
 
     def test_feature_extraction_deduplicates_only_known_uuids(self) -> None:
         features = []
