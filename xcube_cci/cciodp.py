@@ -99,6 +99,11 @@ _DTYPES_TO_DTYPES_WITH_MORE_BYTES = {
 }
 _VECTOR_DATACUBE_CHUNKING = 50
 
+_FEATURE_START_TIME = 0
+_FEATURE_END_TIME = 1
+_FEATURE_URL = 2
+_FEATURE_UUID = 3
+
 
 def _convert_time_from_drs_id(time_value: str) -> str:
     if time_value == 'mon':
@@ -828,11 +833,11 @@ class CciOdp:
                        drsId=dataset_name
                        )
         orig_request = copy.deepcopy(request)
-        opendap_url = await self._get_opendap_url(session, request)
+        opendap_url = await self._get_data_url(session, request, ".nc")
         var_data = {}
         if not opendap_url:
             request = copy.deepcopy(orig_request)
-            tar_url = await self._get_tar_url(session, request)
+            tar_url = await self._get_data_url(session, request, ".gz")
             if tar_url is not None:
                 tif_files = await self._get_tif_files_from_tar_url(tar_url, session)
                 if len(tif_files) > 0:
@@ -847,7 +852,7 @@ class CciOdp:
                                                   data=list(data))
             else:
                 request = copy.deepcopy(orig_request)
-                tif_url = await self._get_tif_url(session, request)
+                tif_url = await self._get_data_url(session, request, ".tif")
                 if tif_url is not None:
                     array = rioxarray.open_rasterio(tif_url, chunks=dict(x=512, y=512))
                     for var_name in variable_dict:
@@ -947,17 +952,17 @@ class CciOdp:
                         extender, request, ""
                     )
             else:
-                if start_date < cached_features[0][0]:
+                if start_date < cached_features[0][_FEATURE_START_TIME]:
                     earlier_request = dict(
-                        request, endDate=cached_features[0][0].strftime(TIMESTAMP_FORMAT)
+                        request, endDate=cached_features[0][_FEATURE_START_TIME].strftime(TIMESTAMP_FORMAT)
                     )
                     await self._fetch_opensearch_feature_list(
                         session, self._opensearch_url, feature_list,
                         extender, earlier_request, ""
                     )
-                if end_date > cached_features[-1][1]:
+                if end_date > cached_features[-1][_FEATURE_END_TIME]:
                     later_request = dict(
-                        request, startDate=cached_features[-1][1].strftime(TIMESTAMP_FORMAT)
+                        request, startDate=cached_features[-1][_FEATURE_END_TIME].strftime(TIMESTAMP_FORMAT)
                     )
                     later_features = []
                     await self._fetch_opensearch_feature_list(
@@ -968,24 +973,24 @@ class CciOdp:
 
             if feature_list:
                 merged_features = cached_features.copy()
-                seen_uuids = {feature[3] for feature in cached_features if feature[3]}
+                seen_uuids = {feature[_FEATURE_UUID] for feature in cached_features if feature[_FEATURE_UUID]}
                 for feature in feature_list:
-                    uuid = feature[3]
+                    uuid = feature[_FEATURE_UUID]
                     if uuid and uuid in seen_uuids:
                         continue
                     merged_features.append(feature)
                     if uuid:
                         seen_uuids.add(uuid)
-                merged_features.sort(key=lambda feature: feature[0])
+                merged_features.sort(key=lambda feature: feature[_FEATURE_START_TIME])
                 cached_features = merged_features
                 dataset_features[file_format] = cached_features
 
-            sub_feature_list = [f for f in cached_features if name_filter in f[2]]
+            sub_feature_list = [f for f in cached_features if name_filter in f[_FEATURE_URL]]
             start = bisect.bisect_left(
-                [feature[1] for feature in sub_feature_list], start_date
+                [feature[_FEATURE_END_TIME] for feature in sub_feature_list], start_date
             )
             end = bisect.bisect_right(
-                [feature[0] for feature in sub_feature_list], end_date
+                [feature[_FEATURE_START_TIME] for feature in sub_feature_list], end_date
             )
             return sub_feature_list[start:end]
 
@@ -1120,8 +1125,8 @@ class CciOdp:
             time_dim_name = ds.get("time_coord_name", "time")
             request_time_ranges = []
             for feature in feature_list:
-                start_time = datetime.strftime(feature[0], TIMESTAMP_FORMAT)
-                end_time = datetime.strftime(feature[1], TIMESTAMP_FORMAT)
+                start_time = datetime.strftime(feature[_FEATURE_START_TIME], TIMESTAMP_FORMAT)
+                end_time = datetime.strftime(feature[_FEATURE_END_TIME], TIMESTAMP_FORMAT)
                 time_bnds_size = ds.get("variable_infos", {}).get(time_bnds_dim_name, {}).get(
                     "shape", ds.get("variable_infos", {}).get(time_bnds_dim_name, {}).get("chunk_sizes"))
                 if time_bnds_size is not None:
@@ -1143,7 +1148,8 @@ class CciOdp:
                         time_step_range = time_value, time_value
                         request_time_ranges.append(time_step_range)
         else:
-            request_time_ranges = [feature[0:2] for feature in feature_list]
+            request_time_ranges = \
+                [(feature[_FEATURE_START_TIME], feature[_FEATURE_END_TIME]) for feature in feature_list]
         return request_time_ranges
 
     @staticmethod
@@ -1168,30 +1174,31 @@ class CciOdp:
             'uuid', self._data_sources[dataset_name]['fid']
         )
 
-    async def _get_shapefile_url(self, session, request: Dict):
-        request['fileFormat'] = '.shp'
-        feature_list = await self._get_feature_list(session, request, '.shp')
+    async def _get_data_url(self, session, request: Dict, file_format: str):
+        start_date = request.get("startDate")
+        end_date = request.get("endDate")
+        feature_list = await self._get_feature_list(session, request, file_format)
         if len(feature_list) == 0:
-            return
-        return feature_list[0][2]
-
-    async def _get_tif_url(self, session, request: Dict):
-        feature_list = await self._get_feature_list(session, request, '.tif')
-        if len(feature_list) == 0:
-            return
-        return feature_list[0][2]
-
-    async def _get_tar_url(self, session, request: Dict):
-        feature_list = await self._get_feature_list(session, request, '.gz')
-        if len(feature_list) == 0:
-            return
-        return feature_list[0][2]
-
-    async def _get_opendap_url(self, session, request: Dict):
-        feature_list = await self._get_feature_list(session, request, '.nc')
-        if len(feature_list) == 0:
-            return
-        return feature_list[0][2]
+            return None
+        if start_date is None or end_date is None or start_date == end_date:
+            return feature_list[0][_FEATURE_URL]
+        start = pd.Timestamp(start_date)
+        end = pd.Timestamp(end_date)
+        overlaps = [min(f[_FEATURE_END_TIME], end) - max(f[_FEATURE_START_TIME], start) for f in feature_list]
+        best = int(np.argmax(overlaps))
+        if overlaps[best] > pd.Timedelta(0):
+            return feature_list[best][_FEATURE_URL]
+        request_center = start + ((end - start) / 2)
+        _MAX_DIST = pd.Timedelta(36500, "D")
+        distances_to_center = [
+            _MAX_DIST if f[_FEATURE_END_TIME] > f[_FEATURE_START_TIME] or f[_FEATURE_END_TIME] == end
+            else abs(f[_FEATURE_START_TIME] +
+                     (f[_FEATURE_END_TIME] - f[_FEATURE_START_TIME]) / 2 - request_center
+                     )
+            for f in feature_list
+        ]
+        best = int(np.argmin(distances_to_center))
+        return feature_list[best][_FEATURE_URL] if distances_to_center[best] < _MAX_DIST else None
 
     def get_data_chunk(
             self, request: Dict, dim_indexes: Tuple, to_bytes: bool = True
@@ -1328,7 +1335,7 @@ class CciOdp:
         drs_id = request.get("drsId")
         orig_request = copy.deepcopy(request)
         var_name = request.pop('varNames')[0]
-        opendap_url = await self._get_opendap_url(session, request)
+        opendap_url = await self._get_data_url(session, request, ".nc")
         await self._ensure_all_info_in_data_sources(
             session, [drs_id]
         )
@@ -1336,7 +1343,7 @@ class CciOdp:
             get('variable_infos', {}).get(var_name, {}).get('data_type')
         if not opendap_url:
             request = copy.deepcopy(orig_request)
-            tar_url = await self._get_tar_url(session, request)
+            tar_url = await self._get_data_url(session, request, ".gz")
             if tar_url is not None:
                 dims = self._data_sources[drs_id].get("variable_infos", {}).\
                     get(var_name, {}).get("dimensions")
@@ -1362,7 +1369,7 @@ class CciOdp:
                     return data
             else:
                 request = copy.deepcopy(orig_request)
-                tif_url = await self._get_tif_url(session, request)
+                tif_url = await self._get_data_url(session, request, ".tif")
                 if tif_url is not None:
                     dims = self._data_sources[drs_id].get("variable_infos", {}). \
                         get(var_name, {}).get("dimensions")
@@ -1415,7 +1422,7 @@ class CciOdp:
             self, session, request: Dict
     ) -> Optional[gpd.GeoDataFrame]:
         var_names = request['varNames']
-        shapefile_url = await self._get_shapefile_url(session, request)
+        shapefile_url = await self._get_data_url(session, request, ".shp")
         if not shapefile_url:
             return None
         gdf = gpd.read_file(shapefile_url)
@@ -1691,7 +1698,7 @@ class CciOdp:
         offsets = []
         offset = 0
         for feature in feature_list:
-            opendap_url = feature[2]
+            opendap_url = feature[_FEATURE_URL]
             res_dict = {}
             await self._get_content_from_opendap_url(
                 opendap_url, 'dds', res_dict, session
@@ -1760,7 +1767,7 @@ class CciOdp:
             feature_list = await self._get_feature_list(session, paging_query_args, file_format)
             if len(feature_list) > 0:
                 index = math.floor(len(feature_list) / 2)
-                uuid = feature_list[index][3]
+                uuid = feature_list[index][_FEATURE_UUID]
                 paging_query_args.update(
                     httpAccept='application/geo+json', uuid=uuid
                 )
