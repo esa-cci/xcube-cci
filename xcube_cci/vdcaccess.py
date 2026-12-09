@@ -19,17 +19,98 @@
 # OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 # SOFTWARE.
 
+from functools import cached_property
 from typing import Any, Dict, Hashable, Mapping, Optional, Tuple
 
 import dask.array as da
 import numpy as np
 import xarray
+import xvec
+from pyproj import CRS
+from xarray.indexes import PandasIndex
 from xcube.core.store import (DataDescriptor, DataType, DataTypeLike,
                               VariableDescriptor)
 from xcube.util.assertions import assert_true
 from xcube.util.jsonschema import JsonIntegerSchema, JsonObjectSchema
 
 from .constants import LOG
+
+
+class LazyGeometryIndex(xvec.GeometryIndex):
+    """Keep the geometry coordinate chunked until the pandas index is needed.
+
+    Positional slicing keeps this index lazy. Label lookups materialize all
+    geometries in the current selection, and spatial lookups also build a tree.
+    """
+
+    def __init__(self, index, crs=None):
+        self._geometry = None
+        if isinstance(index, PandasIndex):
+            super().__init__(index, crs=crs)
+        else:
+            self._geometry = index
+            self._crs = CRS.from_user_input(crs) if crs is not None else None
+            self._sindex = None
+
+    @classmethod
+    def from_variables(cls, variables, *, options):
+        if len(variables) != 1:
+            raise ValueError("A geometry index requires one coordinate")
+        name, variable = next(iter(variables.items()))
+        if variable.ndim != 1:
+            raise ValueError("The geometry coordinate must be one-dimensional")
+        return cls(xarray.DataArray(variable, name=name), options.get("crs"))
+
+    @cached_property
+    def _index(self):
+        geometry = self._geometry
+        index = xvec.GeometryIndex.from_variables(
+            {geometry.name: geometry.variable}, options={"crs": self.crs}
+        )
+        return index._index
+
+    def create_variables(self, variables=None):
+        if self._geometry is None:
+            return super().create_variables(variables)
+        return {self._geometry.name: self._geometry.variable}
+
+    def isel(self, indexers):
+        if self._geometry is None:
+            return super().isel(indexers)
+        geometry = self._geometry
+        dim = geometry.dims[0]
+        if isinstance(indexers[dim], slice) and indexers[dim] == slice(None):
+            return self
+        selected = geometry.isel({dim: indexers[dim]})
+        if selected.dims != geometry.dims:
+            return None
+        return type(self)(selected, self.crs)
+
+    def rename(self, name_dict, dims_dict):
+        if self._geometry is None:
+            return super().rename(name_dict, dims_dict)
+        geometry = self._geometry
+        return type(self)(
+            geometry.rename(
+                {dim: dims_dict[dim] for dim in geometry.dims if dim in dims_dict}
+            ).rename(name_dict.get(geometry.name, geometry.name)),
+            self.crs,
+        )
+
+    def roll(self, shifts):
+        if self._geometry is None:
+            return super().roll(shifts)
+        return type(self)(self._geometry.roll(shifts), self.crs)
+
+    def _proj_set_crs(self, spatial_ref, crs):
+        if self._geometry is None:
+            return super()._proj_set_crs(spatial_ref, crs)
+        return type(self)(self._geometry, crs)
+
+    def __repr__(self):
+        if self._geometry is None:
+            return super().__repr__()
+        return f"{type(self).__name__}(size={self._geometry.size}, crs={self.crs})"
 
 
 class VectorDataCube(xarray.Dataset):

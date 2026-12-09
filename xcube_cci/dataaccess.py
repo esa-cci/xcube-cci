@@ -26,7 +26,6 @@ from typing import Any, Container, Dict, Iterator, List, Optional, Tuple, Union
 import psutil
 import pyproj
 import xarray as xr
-import xvec
 from zict import LRU
 
 from shapely import Point
@@ -57,7 +56,8 @@ from .normalize import (normalize_coord_names, normalize_dims_description,
                         normalize_var_infos,
                         normalize_variable_dims_description)
 from .odpconnector import OdpConnector
-from .vdcaccess import VECTOR_DATA_CUBE_TYPE, VectorDataCubeDescriptor
+from .vdcaccess import (VECTOR_DATA_CUBE_TYPE, LazyGeometryIndex,
+                        VectorDataCube, VectorDataCubeDescriptor)
 
 _DATA_TYPE_TO_FILE_NAME = {
     DATASET_TYPE: DATASET_STATES_FILE,
@@ -793,9 +793,15 @@ class CciOdpVectorDataCubeOpener(CciOdpDataOpener):
         da = xr.apply_ufunc(_convert_to_point, ds.geometry,
                             dask='parallelized', output_dtypes=["object"])
         ds = ds.assign_coords(geometry=da)
-        ds = ds.set_xindex("geometry", xvec.GeometryIndex)
-        ds.zarr_store.set(chunk_store)
-        return ds
+        cube = VectorDataCube(
+            data_vars={name: var.variable for name, var in ds.data_vars.items()},
+            coords=ds.coords,
+            attrs=ds.attrs,
+        ).set_xindex("geometry", LazyGeometryIndex)
+        cube.encoding = ds.encoding
+        cube.set_close(ds.close)
+        cube.zarr_store.set(chunk_store)
+        return cube
 
 
 class CciOdpDataTreeOpener(CciOdpDataOpener):
