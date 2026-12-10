@@ -15,12 +15,10 @@ AEROSOL_ID = 'esacci.AEROSOL.day.L3C.AER_PRODUCTS.AATSR.Envisat.ORAC.04-01-.r1'
 CLOUD_ID = 'esacci.CLOUD.mon.L3C.CLD_PRODUCTS.MODIS.Terra.MODIS_TERRA.2-0.r1'
 OC_DAY_ID = 'esacci.OC.day.L3S.CHLOR_A.multi-sensor.multi-platform.MERGED.' \
            '6-0.geographic'
-OC_DAY_SIN_ID = 'esacci.OC.day.L3S.K_490.multi-sensor.multi-platform.' \
-                'MERGED.6-0.sinusoidal'
 OC_DAY_31_ID = 'esacci.OC.day.L3S.CHLOR_A.multi-sensor.multi-platform.' \
                'MERGED.3-1.geographic'
 OC_MON_ID = \
-    'esacci.OC.day.L3S.K_490.multi-sensor.multi-platform.MERGED.6-0.sinusoidal'
+    'esacci.OC.day.L3S.K_490.multi-sensor.multi-platform.MERGED.6-0.geographic'
 OC_MON_31_ID = 'esacci.OC.mon.L3S.CHLOR_A.multi-sensor.multi-platform.MERGED.' \
                '3-1.geographic'
 OC_5DAYS_GEO_ID = 'esacci.OC.5-days.L3S.K_490.multi-sensor.multi-platform.' \
@@ -519,15 +517,15 @@ class CciCdcTest(unittest.TestCase):
         self.assertEqual(dimension_data['aerosol_type']['data'][-1], 9)
 
         dimension_data = cci_cdc.get_variable_data(
-            OC_DAY_SIN_ID, {'lat': 23761676, 'lon': 23761676}
+            OC_DAY_ID, {'lat': 23761676, 'lon': 23761676}
         )
         self.assertIsNotNone(dimension_data)
-        self.assertEqual(dimension_data['lat']['size'], 23761676)
-        self.assertEqual(dimension_data['lat']['chunkSize'], 72900)
-        self.assertEqual(len(dimension_data['lat']['data']), 0)
-        self.assertEqual(dimension_data['lon']['size'], 23761676)
-        self.assertEqual(dimension_data['lon']['chunkSize'], 72900)
-        self.assertEqual(len(dimension_data['lon']['data']), 0)
+        self.assertEqual(dimension_data['lat']['size'], 4320)
+        self.assertEqual(dimension_data['lat']['chunkSize'], 270)
+        self.assertEqual(len(dimension_data['lat']['data']), 4320)
+        self.assertEqual(dimension_data['lon']['size'], 8640)
+        self.assertEqual(dimension_data['lon']['chunkSize'], 270)
+        self.assertEqual(len(dimension_data['lon']['data']), 8640)
 
     @skipIf(os.environ.get('XCUBE_CCI_DISABLE_SEARCH_TESTS', '1') == '1',
             'XCUBE_CCI_DISABLE_SEARCH_TESTS = 1')
