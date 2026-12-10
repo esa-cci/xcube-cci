@@ -1,9 +1,14 @@
 import datetime as dt
 import os
 import unittest
+from tempfile import TemporaryDirectory
 from unittest import skip, skipIf
+from unittest.mock import patch
 
 import numpy as np
+import xarray as xr
+import xvec
+from pyproj import CRS
 from xcube.core.gridmapping import GridMapping
 from xcube.core.normalize import normalize_dataset
 from xcube.core.store import DATASET_TYPE, GEO_DATA_FRAME_TYPE, DataStoreError, new_data_store
@@ -822,6 +827,27 @@ class CciOdpVectorDataCubeOpenerTest(unittest.TestCase):
     def setUp(self) -> None:
         self._opener = CciOdpVectorDataCubeOpener()
 
+    def test_encode_geometry_crs_for_zarr(self):
+        source = xr.Dataset({
+            "geometry": ("obs", np.array([{"coordinates": (2, 48)}], dtype=object)),
+            "value": ("obs", [1]),
+        }).chunk({"obs": 1})
+        schema = self._opener._get_open_data_params_schema()
+        with (
+            patch.object(self._opener, "get_open_data_params_schema", return_value=schema),
+            patch("xcube_cci.dataaccess.CciChunkStore", return_value={}),
+            patch("xcube_cci.dataaccess.xr.open_zarr", return_value=source),
+        ):
+            cube = self._opener.open_data(VDC_ID)
+
+        self.assertIsInstance(cube.xindexes["geometry"], xvec.GeometryIndex)
+        with TemporaryDirectory() as path:
+            cube.xvec.encode_cf().to_zarr(path)
+            self.assertIsNotNone(cube.geometry.chunks)
+            with xr.open_zarr(path) as encoded:
+                crs = CRS.from_wkt(encoded["spatial_ref"].attrs["crs_wkt"])
+                self.assertEqual(4326, crs.to_epsg())
+
     def test_dataset_names(self):
         ds_names = self._opener.dataset_names
         self.assertTrue(len(ds_names) > 10)
@@ -874,10 +900,10 @@ class CciOdpVectorDataCubeOpenerTest(unittest.TestCase):
         self.assertEqual({"distance_to_coast", "sla"}, set(data.data_vars))
         self.assertEqual({"geometry", "nbmonth", "nbmonth_bnds"}, set(data.coords))
         self.assertEqual({"nbpoints"}, set(data.distance_to_coast.dims))
-        self.assertEqual({50}, set(data.distance_to_coast.chunk_sizes))
+        self.assertEqual({1867}, set(data.distance_to_coast.chunk_sizes))
         self.assertEqual({1867}, set(data.distance_to_coast.shape))
         self.assertEqual({"nbpoints", "nbmonth"}, set(data.sla.dims))
-        self.assertEqual({50, 216}, set(data.sla.chunk_sizes))
+        self.assertEqual({1867, 216}, set(data.sla.chunk_sizes))
         self.assertEqual({1867, 216}, set(data.sla.shape))
         self.assertIsNotNone(data.zarr_store.get())
 
