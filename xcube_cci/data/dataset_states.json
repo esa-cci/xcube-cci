@@ -2315,6 +2315,678 @@
             "write_zarr"
         ]
     },
+    "esacci.LST.mon.L3C.LST.ABI.GOES-16.GOES16-0-05deg_1MONTHLY.2-01.00:00UTC": {
+        "data_type": "dataset",
+        "title": "ESA Land Surface Temperature Climate Change Initiative (LST_cci): Monthly Geostationary Operational Environmental Satellite - R series (GOES-R) level 3C (L3C) product (2018-2024), version 2.01",
+        "verification_flags": [
+            "open",
+            "constrain_time",
+            "constrain_region",
+            "write_zarr"
+        ]
+    },
+    "esacci.LST.mon.L3C.LST.ABI.GOES-16.GOES16-0-05deg_1MONTHLY.2-01.01:00UTC": {
+        "data_type": "dataset",
+        "title": "ESA Land Surface Temperature Climate Change Initiative (LST_cci): Monthly Geostationary Operational Environmental Satellite - R series (GOES-R) level 3C (L3C) product (2018-2024), version 2.01",
+        "verification_flags": [
+            "open",
+            "constrain_time",
+            "constrain_region",
+            "write_zarr"
+        ]
+    },
+    "esacci.LST.mon.L3C.LST.ABI.GOES-16.GOES16-0-05deg_1MONTHLY.2-01.02:00UTC": {
+        "data_type": "dataset",
+        "title": "ESA Land Surface Temperature Climate Change Initiative (LST_cci): Monthly Geostationary Operational Environmental Satellite - R series (GOES-R) level 3C (L3C) product (2018-2024), version 2.01",
+        "verification_flags": [
+            "open",
+            "constrain_time",
+            "constrain_region",
+            "write_zarr"
+        ]
+    },
+    "esacci.LST.mon.L3C.LST.ABI.GOES-16.GOES16-0-05deg_1MONTHLY.2-01.03:00UTC": {
+        "data_type": "dataset",
+        "title": "ESA Land Surface Temperature Climate Change Initiative (LST_cci): Monthly Geostationary Operational Environmental Satellite - R series (GOES-R) level 3C (L3C) product (2018-2024), version 2.01",
+        "verification_flags": [
+            "open",
+            "constrain_time",
+            "constrain_region",
+            "write_zarr"
+        ]
+    },
+    "esacci.LST.mon.L3C.LST.ABI.GOES-16.GOES16-0-05deg_1MONTHLY.2-01.04:00UTC": {
+        "data_type": "dataset",
+        "title": "ESA Land Surface Temperature Climate Change Initiative (LST_cci): Monthly Geostationary Operational Environmental Satellite - R series (GOES-R) level 3C (L3C) product (2018-2024), version 2.01",
+        "verification_flags": [
+            "open",
+            "constrain_time",
+            "constrain_region",
+            "write_zarr"
+        ]
+    },
+    "esacci.LST.mon.L3C.LST.ABI.GOES-16.GOES16-0-05deg_1MONTHLY.2-01.05:00UTC": {
+        "data_type": "dataset",
+        "title": "ESA Land Surface Temperature Climate Change Initiative (LST_cci): Monthly Geostationary Operational Environmental Satellite - R series (GOES-R) level 3C (L3C) product (2018-2024), version 2.01",
+        "verification_flags": [
+            "open",
+            "constrain_time",
+            "constrain_region",
+            "write_zarr"
+        ]
+    },
+    "esacci.LST.mon.L3C.LST.ABI.GOES-16.GOES16-0-05deg_1MONTHLY.2-01.06:00UTC": {
+        "data_type": "dataset",
+        "title": "ESA Land Surface Temperature Climate Change Initiative (LST_cci): Monthly Geostationary Operational Environmental Satellite - R series (GOES-R) level 3C (L3C) product (2018-2024), version 2.01",
+        "verification_flags": [
+            "open",
+            "constrain_time",
+            "constrain_region",
+            "write_zarr"
+        ]
+    },
+    "esacci.LST.mon.L3C.LST.ABI.GOES-16.GOES16-0-05deg_1MONTHLY.2-01.07:00UTC": {
+        "data_type": "dataset",
+        "title": "ESA Land Surface Temperature Climate Change Initiative (LST_cci): Monthly Geostationary Operational Environmental Satellite - R series (GOES-R) level 3C (L3C) product (2018-2024), version 2.01",
+        "verification_flags": [
+            "open",
+            "constrain_time",
+            "constrain_region",
+            "write_zarr"
+        ]
+    },
+    "esacci.LST.mon.L3C.LST.ABI.GOES-16.GOES16-0-05deg_1MONTHLY.2-01.08:00UTC": {
+        "data_type": "dataset",
+        "title": "ESA Land Surface Temperature Climate Change Initiative (LST_cci): Monthly Geostationary Operational Environmental Satellite - R series (GOES-R) level 3C (L3C) product (2018-2024), version 2.01",
+        "verification_flags": [
+            "open",
+            "constrain_time",
+            "constrain_region",
+            "write_zarr"
+        ]
+    },
+    "esacci.LST.mon.L3C.LST.ABI.GOES-16.GOES16-0-05deg_1MONTHLY.2-01.09:00UTC": {
+        "data_type": "dataset",
+        "title": "ESA Land Surface Temperature Climate Change Initiative (LST_cci): Monthly Geostationary Operational Environmental Satellite - R series (GOES-R) level 3C (L3C) product (2018-2024), version 2.01",
+        "verification_flags": [
+            "open",
+            "constrain_time",
+            "constrain_region",
+            "write_zarr"
+        ]
+    },
+    "esacci.LST.mon.L3C.LST.ABI.GOES-16.GOES16-0-05deg_1MONTHLY.2-01.10:00UTC": {
+        "data_type": "dataset",
+        "title": "ESA Land Surface Temperature Climate Change Initiative (LST_cci): Monthly Geostationary Operational Environmental Satellite - R series (GOES-R) level 3C (L3C) product (2018-2024), version 2.01",
+        "verification_flags": [
+            "open",
+            "constrain_time",
+            "constrain_region",
+            "write_zarr"
+        ]
+    },
+    "esacci.LST.mon.L3C.LST.ABI.GOES-16.GOES16-0-05deg_1MONTHLY.2-01.11:00UTC": {
+        "data_type": "dataset",
+        "title": "ESA Land Surface Temperature Climate Change Initiative (LST_cci): Monthly Geostationary Operational Environmental Satellite - R series (GOES-R) level 3C (L3C) product (2018-2024), version 2.01",
+        "verification_flags": [
+            "open",
+            "constrain_time",
+            "constrain_region",
+            "write_zarr"
+        ]
+    },
+    "esacci.LST.mon.L3C.LST.ABI.GOES-16.GOES16-0-05deg_1MONTHLY.2-01.12:00UTC": {
+        "data_type": "dataset",
+        "title": "ESA Land Surface Temperature Climate Change Initiative (LST_cci): Monthly Geostationary Operational Environmental Satellite - R series (GOES-R) level 3C (L3C) product (2018-2024), version 2.01",
+        "verification_flags": [
+            "open",
+            "constrain_time",
+            "constrain_region",
+            "write_zarr"
+        ]
+    },
+    "esacci.LST.mon.L3C.LST.ABI.GOES-16.GOES16-0-05deg_1MONTHLY.2-01.13:00UTC": {
+        "data_type": "dataset",
+        "title": "ESA Land Surface Temperature Climate Change Initiative (LST_cci): Monthly Geostationary Operational Environmental Satellite - R series (GOES-R) level 3C (L3C) product (2018-2024), version 2.01",
+        "verification_flags": [
+            "open",
+            "constrain_time",
+            "constrain_region",
+            "write_zarr"
+        ]
+    },
+    "esacci.LST.mon.L3C.LST.ABI.GOES-16.GOES16-0-05deg_1MONTHLY.2-01.14:00UTC": {
+        "data_type": "dataset",
+        "title": "ESA Land Surface Temperature Climate Change Initiative (LST_cci): Monthly Geostationary Operational Environmental Satellite - R series (GOES-R) level 3C (L3C) product (2018-2024), version 2.01",
+        "verification_flags": [
+            "open",
+            "constrain_time",
+            "constrain_region",
+            "write_zarr"
+        ]
+    },
+    "esacci.LST.mon.L3C.LST.ABI.GOES-16.GOES16-0-05deg_1MONTHLY.2-01.15:00UTC": {
+        "data_type": "dataset",
+        "title": "ESA Land Surface Temperature Climate Change Initiative (LST_cci): Monthly Geostationary Operational Environmental Satellite - R series (GOES-R) level 3C (L3C) product (2018-2024), version 2.01",
+        "verification_flags": [
+            "open",
+            "constrain_time",
+            "constrain_region",
+            "write_zarr"
+        ]
+    },
+    "esacci.LST.mon.L3C.LST.ABI.GOES-16.GOES16-0-05deg_1MONTHLY.2-01.16:00UTC": {
+        "data_type": "dataset",
+        "title": "ESA Land Surface Temperature Climate Change Initiative (LST_cci): Monthly Geostationary Operational Environmental Satellite - R series (GOES-R) level 3C (L3C) product (2018-2024), version 2.01",
+        "verification_flags": [
+            "open",
+            "constrain_time",
+            "constrain_region",
+            "write_zarr"
+        ]
+    },
+    "esacci.LST.mon.L3C.LST.ABI.GOES-16.GOES16-0-05deg_1MONTHLY.2-01.17:00UTC": {
+        "data_type": "dataset",
+        "title": "ESA Land Surface Temperature Climate Change Initiative (LST_cci): Monthly Geostationary Operational Environmental Satellite - R series (GOES-R) level 3C (L3C) product (2018-2024), version 2.01",
+        "verification_flags": [
+            "open",
+            "constrain_time",
+            "constrain_region",
+            "write_zarr"
+        ]
+    },
+    "esacci.LST.mon.L3C.LST.ABI.GOES-16.GOES16-0-05deg_1MONTHLY.2-01.18:00UTC": {
+        "data_type": "dataset",
+        "title": "ESA Land Surface Temperature Climate Change Initiative (LST_cci): Monthly Geostationary Operational Environmental Satellite - R series (GOES-R) level 3C (L3C) product (2018-2024), version 2.01",
+        "verification_flags": [
+            "open",
+            "constrain_time",
+            "constrain_region",
+            "write_zarr"
+        ]
+    },
+    "esacci.LST.mon.L3C.LST.ABI.GOES-16.GOES16-0-05deg_1MONTHLY.2-01.19:00UTC": {
+        "data_type": "dataset",
+        "title": "ESA Land Surface Temperature Climate Change Initiative (LST_cci): Monthly Geostationary Operational Environmental Satellite - R series (GOES-R) level 3C (L3C) product (2018-2024), version 2.01",
+        "verification_flags": [
+            "open",
+            "constrain_time",
+            "constrain_region",
+            "write_zarr"
+        ]
+    },
+    "esacci.LST.mon.L3C.LST.ABI.GOES-16.GOES16-0-05deg_1MONTHLY.2-01.20:00UTC": {
+        "data_type": "dataset",
+        "title": "ESA Land Surface Temperature Climate Change Initiative (LST_cci): Monthly Geostationary Operational Environmental Satellite - R series (GOES-R) level 3C (L3C) product (2018-2024), version 2.01",
+        "verification_flags": [
+            "open",
+            "constrain_time",
+            "constrain_region",
+            "write_zarr"
+        ]
+    },
+    "esacci.LST.mon.L3C.LST.ABI.GOES-16.GOES16-0-05deg_1MONTHLY.2-01.21:00UTC": {
+        "data_type": "dataset",
+        "title": "ESA Land Surface Temperature Climate Change Initiative (LST_cci): Monthly Geostationary Operational Environmental Satellite - R series (GOES-R) level 3C (L3C) product (2018-2024), version 2.01",
+        "verification_flags": [
+            "open",
+            "constrain_time",
+            "constrain_region",
+            "write_zarr"
+        ]
+    },
+    "esacci.LST.mon.L3C.LST.ABI.GOES-16.GOES16-0-05deg_1MONTHLY.2-01.22:00UTC": {
+        "data_type": "dataset",
+        "title": "ESA Land Surface Temperature Climate Change Initiative (LST_cci): Monthly Geostationary Operational Environmental Satellite - R series (GOES-R) level 3C (L3C) product (2018-2024), version 2.01",
+        "verification_flags": [
+            "open",
+            "constrain_time",
+            "constrain_region",
+            "write_zarr"
+        ]
+    },
+    "esacci.LST.mon.L3C.LST.ABI.GOES-16.GOES16-0-05deg_1MONTHLY.2-01.23:00UTC": {
+        "data_type": "dataset",
+        "title": "ESA Land Surface Temperature Climate Change Initiative (LST_cci): Monthly Geostationary Operational Environmental Satellite - R series (GOES-R) level 3C (L3C) product (2018-2024), version 2.01",
+        "verification_flags": [
+            "open",
+            "constrain_time",
+            "constrain_region",
+            "write_zarr"
+        ]
+    },
+    "esacci.LST.mon.L3C.LST.AHI.Himawari-8.HMWR8-0-05deg_1MONTHLY.2-00.00:00UTC": {
+        "data_type": "dataset",
+        "title": "ESA Land Surface Temperature Climate Change Initiative (LST_cci): Monthly Himawari (HMWR8-9) level 3C (L3C) product (2015-2024), version 2.00",
+        "verification_flags": [
+            "open",
+            "constrain_time",
+            "write_zarr"
+        ]
+    },
+    "esacci.LST.mon.L3C.LST.AHI.Himawari-8.HMWR8-0-05deg_1MONTHLY.2-00.01:00UTC": {
+        "data_type": "dataset",
+        "title": "ESA Land Surface Temperature Climate Change Initiative (LST_cci): Monthly Himawari (HMWR8-9) level 3C (L3C) product (2015-2024), version 2.00",
+        "verification_flags": [
+            "open",
+            "constrain_time",
+            "write_zarr"
+        ]
+    },
+    "esacci.LST.mon.L3C.LST.AHI.Himawari-8.HMWR8-0-05deg_1MONTHLY.2-00.02:00UTC": {
+        "data_type": "dataset",
+        "title": "ESA Land Surface Temperature Climate Change Initiative (LST_cci): Monthly Himawari (HMWR8-9) level 3C (L3C) product (2015-2024), version 2.00",
+        "verification_flags": [
+            "open",
+            "constrain_time",
+            "write_zarr"
+        ]
+    },
+    "esacci.LST.mon.L3C.LST.AHI.Himawari-8.HMWR8-0-05deg_1MONTHLY.2-00.03:00UTC": {
+        "data_type": "dataset",
+        "title": "ESA Land Surface Temperature Climate Change Initiative (LST_cci): Monthly Himawari (HMWR8-9) level 3C (L3C) product (2015-2024), version 2.00",
+        "verification_flags": [
+            "open",
+            "constrain_time",
+            "write_zarr"
+        ]
+    },
+    "esacci.LST.mon.L3C.LST.AHI.Himawari-8.HMWR8-0-05deg_1MONTHLY.2-00.04:00UTC": {
+        "data_type": "dataset",
+        "title": "ESA Land Surface Temperature Climate Change Initiative (LST_cci): Monthly Himawari (HMWR8-9) level 3C (L3C) product (2015-2024), version 2.00",
+        "verification_flags": [
+            "open",
+            "constrain_time",
+            "write_zarr"
+        ]
+    },
+    "esacci.LST.mon.L3C.LST.AHI.Himawari-8.HMWR8-0-05deg_1MONTHLY.2-00.05:00UTC": {
+        "data_type": "dataset",
+        "title": "ESA Land Surface Temperature Climate Change Initiative (LST_cci): Monthly Himawari (HMWR8-9) level 3C (L3C) product (2015-2024), version 2.00",
+        "verification_flags": [
+            "open",
+            "constrain_time",
+            "write_zarr"
+        ]
+    },
+    "esacci.LST.mon.L3C.LST.AHI.Himawari-8.HMWR8-0-05deg_1MONTHLY.2-00.06:00UTC": {
+        "data_type": "dataset",
+        "title": "ESA Land Surface Temperature Climate Change Initiative (LST_cci): Monthly Himawari (HMWR8-9) level 3C (L3C) product (2015-2024), version 2.00",
+        "verification_flags": [
+            "open",
+            "constrain_time",
+            "write_zarr"
+        ]
+    },
+    "esacci.LST.mon.L3C.LST.AHI.Himawari-8.HMWR8-0-05deg_1MONTHLY.2-00.07:00UTC": {
+        "data_type": "dataset",
+        "title": "ESA Land Surface Temperature Climate Change Initiative (LST_cci): Monthly Himawari (HMWR8-9) level 3C (L3C) product (2015-2024), version 2.00",
+        "verification_flags": [
+            "open",
+            "constrain_time",
+            "write_zarr"
+        ]
+    },
+    "esacci.LST.mon.L3C.LST.AHI.Himawari-8.HMWR8-0-05deg_1MONTHLY.2-00.08:00UTC": {
+        "data_type": "dataset",
+        "title": "ESA Land Surface Temperature Climate Change Initiative (LST_cci): Monthly Himawari (HMWR8-9) level 3C (L3C) product (2015-2024), version 2.00",
+        "verification_flags": [
+            "open",
+            "constrain_time",
+            "write_zarr"
+        ]
+    },
+    "esacci.LST.mon.L3C.LST.AHI.Himawari-8.HMWR8-0-05deg_1MONTHLY.2-00.09:00UTC": {
+        "data_type": "dataset",
+        "title": "ESA Land Surface Temperature Climate Change Initiative (LST_cci): Monthly Himawari (HMWR8-9) level 3C (L3C) product (2015-2024), version 2.00",
+        "verification_flags": [
+            "open",
+            "constrain_time",
+            "write_zarr"
+        ]
+    },
+    "esacci.LST.mon.L3C.LST.AHI.Himawari-8.HMWR8-0-05deg_1MONTHLY.2-00.10:00UTC": {
+        "data_type": "dataset",
+        "title": "ESA Land Surface Temperature Climate Change Initiative (LST_cci): Monthly Himawari (HMWR8-9) level 3C (L3C) product (2015-2024), version 2.00",
+        "verification_flags": [
+            "open",
+            "constrain_time",
+            "write_zarr"
+        ]
+    },
+    "esacci.LST.mon.L3C.LST.AHI.Himawari-8.HMWR8-0-05deg_1MONTHLY.2-00.11:00UTC": {
+        "data_type": "dataset",
+        "title": "ESA Land Surface Temperature Climate Change Initiative (LST_cci): Monthly Himawari (HMWR8-9) level 3C (L3C) product (2015-2024), version 2.00",
+        "verification_flags": [
+            "open",
+            "constrain_time",
+            "write_zarr"
+        ]
+    },
+    "esacci.LST.mon.L3C.LST.AHI.Himawari-8.HMWR8-0-05deg_1MONTHLY.2-00.12:00UTC": {
+        "data_type": "dataset",
+        "title": "ESA Land Surface Temperature Climate Change Initiative (LST_cci): Monthly Himawari (HMWR8-9) level 3C (L3C) product (2015-2024), version 2.00",
+        "verification_flags": [
+            "open",
+            "constrain_time",
+            "write_zarr"
+        ]
+    },
+    "esacci.LST.mon.L3C.LST.AHI.Himawari-8.HMWR8-0-05deg_1MONTHLY.2-00.13:00UTC": {
+        "data_type": "dataset",
+        "title": "ESA Land Surface Temperature Climate Change Initiative (LST_cci): Monthly Himawari (HMWR8-9) level 3C (L3C) product (2015-2024), version 2.00",
+        "verification_flags": [
+            "open",
+            "constrain_time",
+            "write_zarr"
+        ]
+    },
+    "esacci.LST.mon.L3C.LST.AHI.Himawari-8.HMWR8-0-05deg_1MONTHLY.2-00.14:00UTC": {
+        "data_type": "dataset",
+        "title": "ESA Land Surface Temperature Climate Change Initiative (LST_cci): Monthly Himawari (HMWR8-9) level 3C (L3C) product (2015-2024), version 2.00",
+        "verification_flags": [
+            "open",
+            "constrain_time",
+            "write_zarr"
+        ]
+    },
+    "esacci.LST.mon.L3C.LST.AHI.Himawari-8.HMWR8-0-05deg_1MONTHLY.2-00.15:00UTC": {
+        "data_type": "dataset",
+        "title": "ESA Land Surface Temperature Climate Change Initiative (LST_cci): Monthly Himawari (HMWR8-9) level 3C (L3C) product (2015-2024), version 2.00",
+        "verification_flags": [
+            "open",
+            "constrain_time",
+            "write_zarr"
+        ]
+    },
+    "esacci.LST.mon.L3C.LST.AHI.Himawari-8.HMWR8-0-05deg_1MONTHLY.2-00.16:00UTC": {
+        "data_type": "dataset",
+        "title": "ESA Land Surface Temperature Climate Change Initiative (LST_cci): Monthly Himawari (HMWR8-9) level 3C (L3C) product (2015-2024), version 2.00",
+        "verification_flags": [
+            "open",
+            "constrain_time",
+            "write_zarr"
+        ]
+    },
+    "esacci.LST.mon.L3C.LST.AHI.Himawari-8.HMWR8-0-05deg_1MONTHLY.2-00.17:00UTC": {
+        "data_type": "dataset",
+        "title": "ESA Land Surface Temperature Climate Change Initiative (LST_cci): Monthly Himawari (HMWR8-9) level 3C (L3C) product (2015-2024), version 2.00",
+        "verification_flags": [
+            "open",
+            "constrain_time",
+            "write_zarr"
+        ]
+    },
+    "esacci.LST.mon.L3C.LST.AHI.Himawari-8.HMWR8-0-05deg_1MONTHLY.2-00.18:00UTC": {
+        "data_type": "dataset",
+        "title": "ESA Land Surface Temperature Climate Change Initiative (LST_cci): Monthly Himawari (HMWR8-9) level 3C (L3C) product (2015-2024), version 2.00",
+        "verification_flags": [
+            "open",
+            "constrain_time",
+            "write_zarr"
+        ]
+    },
+    "esacci.LST.mon.L3C.LST.AHI.Himawari-8.HMWR8-0-05deg_1MONTHLY.2-00.19:00UTC": {
+        "data_type": "dataset",
+        "title": "ESA Land Surface Temperature Climate Change Initiative (LST_cci): Monthly Himawari (HMWR8-9) level 3C (L3C) product (2015-2024), version 2.00",
+        "verification_flags": [
+            "open",
+            "constrain_time",
+            "write_zarr"
+        ]
+    },
+    "esacci.LST.mon.L3C.LST.AHI.Himawari-8.HMWR8-0-05deg_1MONTHLY.2-00.20:00UTC": {
+        "data_type": "dataset",
+        "title": "ESA Land Surface Temperature Climate Change Initiative (LST_cci): Monthly Himawari (HMWR8-9) level 3C (L3C) product (2015-2024), version 2.00",
+        "verification_flags": [
+            "open",
+            "constrain_time",
+            "write_zarr"
+        ]
+    },
+    "esacci.LST.mon.L3C.LST.AHI.Himawari-8.HMWR8-0-05deg_1MONTHLY.2-00.21:00UTC": {
+        "data_type": "dataset",
+        "title": "ESA Land Surface Temperature Climate Change Initiative (LST_cci): Monthly Himawari (HMWR8-9) level 3C (L3C) product (2015-2024), version 2.00",
+        "verification_flags": [
+            "open",
+            "constrain_time",
+            "write_zarr"
+        ]
+    },
+    "esacci.LST.mon.L3C.LST.AHI.Himawari-8.HMWR8-0-05deg_1MONTHLY.2-00.22:00UTC": {
+        "data_type": "dataset",
+        "title": "ESA Land Surface Temperature Climate Change Initiative (LST_cci): Monthly Himawari (HMWR8-9) level 3C (L3C) product (2015-2024), version 2.00",
+        "verification_flags": [
+            "open",
+            "constrain_time",
+            "write_zarr"
+        ]
+    },
+    "esacci.LST.mon.L3C.LST.AHI.Himawari-8.HMWR8-0-05deg_1MONTHLY.2-00.23:00UTC": {
+        "data_type": "dataset",
+        "title": "ESA Land Surface Temperature Climate Change Initiative (LST_cci): Monthly Himawari (HMWR8-9) level 3C (L3C) product (2015-2024), version 2.00",
+        "verification_flags": [
+            "open",
+            "constrain_time",
+            "write_zarr"
+        ]
+    },
+    "esacci.LST.mon.L3C.LST.AHI.Himawari-9.HMWR9-0-05deg_1MONTHLY.2-00.00:00UTC": {
+        "data_type": "dataset",
+        "title": "ESA Land Surface Temperature Climate Change Initiative (LST_cci): Monthly Himawari (HMWR8-9) level 3C (L3C) product (2015-2024), version 2.00",
+        "verification_flags": [
+            "open",
+            "constrain_time",
+            "write_zarr"
+        ]
+    },
+    "esacci.LST.mon.L3C.LST.AHI.Himawari-9.HMWR9-0-05deg_1MONTHLY.2-00.01:00UTC": {
+        "data_type": "dataset",
+        "title": "ESA Land Surface Temperature Climate Change Initiative (LST_cci): Monthly Himawari (HMWR8-9) level 3C (L3C) product (2015-2024), version 2.00",
+        "verification_flags": [
+            "open",
+            "constrain_time",
+            "write_zarr"
+        ]
+    },
+    "esacci.LST.mon.L3C.LST.AHI.Himawari-9.HMWR9-0-05deg_1MONTHLY.2-00.02:00UTC": {
+        "data_type": "dataset",
+        "title": "ESA Land Surface Temperature Climate Change Initiative (LST_cci): Monthly Himawari (HMWR8-9) level 3C (L3C) product (2015-2024), version 2.00",
+        "verification_flags": [
+            "open",
+            "constrain_time",
+            "write_zarr"
+        ]
+    },
+    "esacci.LST.mon.L3C.LST.AHI.Himawari-9.HMWR9-0-05deg_1MONTHLY.2-00.03:00UTC": {
+        "data_type": "dataset",
+        "title": "ESA Land Surface Temperature Climate Change Initiative (LST_cci): Monthly Himawari (HMWR8-9) level 3C (L3C) product (2015-2024), version 2.00",
+        "verification_flags": [
+            "open",
+            "constrain_time",
+            "write_zarr"
+        ]
+    },
+    "esacci.LST.mon.L3C.LST.AHI.Himawari-9.HMWR9-0-05deg_1MONTHLY.2-00.04:00UTC": {
+        "data_type": "dataset",
+        "title": "ESA Land Surface Temperature Climate Change Initiative (LST_cci): Monthly Himawari (HMWR8-9) level 3C (L3C) product (2015-2024), version 2.00",
+        "verification_flags": [
+            "open",
+            "constrain_time",
+            "write_zarr"
+        ]
+    },
+    "esacci.LST.mon.L3C.LST.AHI.Himawari-9.HMWR9-0-05deg_1MONTHLY.2-00.05:00UTC": {
+        "data_type": "dataset",
+        "title": "ESA Land Surface Temperature Climate Change Initiative (LST_cci): Monthly Himawari (HMWR8-9) level 3C (L3C) product (2015-2024), version 2.00",
+        "verification_flags": [
+            "open",
+            "constrain_time",
+            "write_zarr"
+        ]
+    },
+    "esacci.LST.mon.L3C.LST.AHI.Himawari-9.HMWR9-0-05deg_1MONTHLY.2-00.06:00UTC": {
+        "data_type": "dataset",
+        "title": "ESA Land Surface Temperature Climate Change Initiative (LST_cci): Monthly Himawari (HMWR8-9) level 3C (L3C) product (2015-2024), version 2.00",
+        "verification_flags": [
+            "open",
+            "constrain_time",
+            "write_zarr"
+        ]
+    },
+    "esacci.LST.mon.L3C.LST.AHI.Himawari-9.HMWR9-0-05deg_1MONTHLY.2-00.07:00UTC": {
+        "data_type": "dataset",
+        "title": "ESA Land Surface Temperature Climate Change Initiative (LST_cci): Monthly Himawari (HMWR8-9) level 3C (L3C) product (2015-2024), version 2.00",
+        "verification_flags": [
+            "open",
+            "constrain_time",
+            "write_zarr"
+        ]
+    },
+    "esacci.LST.mon.L3C.LST.AHI.Himawari-9.HMWR9-0-05deg_1MONTHLY.2-00.08:00UTC": {
+        "data_type": "dataset",
+        "title": "ESA Land Surface Temperature Climate Change Initiative (LST_cci): Monthly Himawari (HMWR8-9) level 3C (L3C) product (2015-2024), version 2.00",
+        "verification_flags": [
+            "open",
+            "constrain_time",
+            "write_zarr"
+        ]
+    },
+    "esacci.LST.mon.L3C.LST.AHI.Himawari-9.HMWR9-0-05deg_1MONTHLY.2-00.09:00UTC": {
+        "data_type": "dataset",
+        "title": "ESA Land Surface Temperature Climate Change Initiative (LST_cci): Monthly Himawari (HMWR8-9) level 3C (L3C) product (2015-2024), version 2.00",
+        "verification_flags": [
+            "open",
+            "constrain_time",
+            "write_zarr"
+        ]
+    },
+    "esacci.LST.mon.L3C.LST.AHI.Himawari-9.HMWR9-0-05deg_1MONTHLY.2-00.10:00UTC": {
+        "data_type": "dataset",
+        "title": "ESA Land Surface Temperature Climate Change Initiative (LST_cci): Monthly Himawari (HMWR8-9) level 3C (L3C) product (2015-2024), version 2.00",
+        "verification_flags": [
+            "open",
+            "constrain_time",
+            "write_zarr"
+        ]
+    },
+    "esacci.LST.mon.L3C.LST.AHI.Himawari-9.HMWR9-0-05deg_1MONTHLY.2-00.11:00UTC": {
+        "data_type": "dataset",
+        "title": "ESA Land Surface Temperature Climate Change Initiative (LST_cci): Monthly Himawari (HMWR8-9) level 3C (L3C) product (2015-2024), version 2.00",
+        "verification_flags": [
+            "open",
+            "constrain_time",
+            "write_zarr"
+        ]
+    },
+    "esacci.LST.mon.L3C.LST.AHI.Himawari-9.HMWR9-0-05deg_1MONTHLY.2-00.12:00UTC": {
+        "data_type": "dataset",
+        "title": "ESA Land Surface Temperature Climate Change Initiative (LST_cci): Monthly Himawari (HMWR8-9) level 3C (L3C) product (2015-2024), version 2.00",
+        "verification_flags": [
+            "open",
+            "constrain_time",
+            "write_zarr"
+        ]
+    },
+    "esacci.LST.mon.L3C.LST.AHI.Himawari-9.HMWR9-0-05deg_1MONTHLY.2-00.13:00UTC": {
+        "data_type": "dataset",
+        "title": "ESA Land Surface Temperature Climate Change Initiative (LST_cci): Monthly Himawari (HMWR8-9) level 3C (L3C) product (2015-2024), version 2.00",
+        "verification_flags": [
+            "open",
+            "constrain_time",
+            "write_zarr"
+        ]
+    },
+    "esacci.LST.mon.L3C.LST.AHI.Himawari-9.HMWR9-0-05deg_1MONTHLY.2-00.14:00UTC": {
+        "data_type": "dataset",
+        "title": "ESA Land Surface Temperature Climate Change Initiative (LST_cci): Monthly Himawari (HMWR8-9) level 3C (L3C) product (2015-2024), version 2.00",
+        "verification_flags": [
+            "open",
+            "constrain_time",
+            "write_zarr"
+        ]
+    },
+    "esacci.LST.mon.L3C.LST.AHI.Himawari-9.HMWR9-0-05deg_1MONTHLY.2-00.15:00UTC": {
+        "data_type": "dataset",
+        "title": "ESA Land Surface Temperature Climate Change Initiative (LST_cci): Monthly Himawari (HMWR8-9) level 3C (L3C) product (2015-2024), version 2.00",
+        "verification_flags": [
+            "open",
+            "constrain_time",
+            "write_zarr"
+        ]
+    },
+    "esacci.LST.mon.L3C.LST.AHI.Himawari-9.HMWR9-0-05deg_1MONTHLY.2-00.16:00UTC": {
+        "data_type": "dataset",
+        "title": "ESA Land Surface Temperature Climate Change Initiative (LST_cci): Monthly Himawari (HMWR8-9) level 3C (L3C) product (2015-2024), version 2.00",
+        "verification_flags": [
+            "open",
+            "constrain_time",
+            "write_zarr"
+        ]
+    },
+    "esacci.LST.mon.L3C.LST.AHI.Himawari-9.HMWR9-0-05deg_1MONTHLY.2-00.17:00UTC": {
+        "data_type": "dataset",
+        "title": "ESA Land Surface Temperature Climate Change Initiative (LST_cci): Monthly Himawari (HMWR8-9) level 3C (L3C) product (2015-2024), version 2.00",
+        "verification_flags": [
+            "open",
+            "constrain_time",
+            "write_zarr"
+        ]
+    },
+    "esacci.LST.mon.L3C.LST.AHI.Himawari-9.HMWR9-0-05deg_1MONTHLY.2-00.18:00UTC": {
+        "data_type": "dataset",
+        "title": "ESA Land Surface Temperature Climate Change Initiative (LST_cci): Monthly Himawari (HMWR8-9) level 3C (L3C) product (2015-2024), version 2.00",
+        "verification_flags": [
+            "open",
+            "constrain_time",
+            "write_zarr"
+        ]
+    },
+    "esacci.LST.mon.L3C.LST.AHI.Himawari-9.HMWR9-0-05deg_1MONTHLY.2-00.19:00UTC": {
+        "data_type": "dataset",
+        "title": "ESA Land Surface Temperature Climate Change Initiative (LST_cci): Monthly Himawari (HMWR8-9) level 3C (L3C) product (2015-2024), version 2.00",
+        "verification_flags": [
+            "open",
+            "constrain_time",
+            "write_zarr"
+        ]
+    },
+    "esacci.LST.mon.L3C.LST.AHI.Himawari-9.HMWR9-0-05deg_1MONTHLY.2-00.20:00UTC": {
+        "data_type": "dataset",
+        "title": "ESA Land Surface Temperature Climate Change Initiative (LST_cci): Monthly Himawari (HMWR8-9) level 3C (L3C) product (2015-2024), version 2.00",
+        "verification_flags": [
+            "open",
+            "constrain_time",
+            "write_zarr"
+        ]
+    },
+    "esacci.LST.mon.L3C.LST.AHI.Himawari-9.HMWR9-0-05deg_1MONTHLY.2-00.21:00UTC": {
+        "data_type": "dataset",
+        "title": "ESA Land Surface Temperature Climate Change Initiative (LST_cci): Monthly Himawari (HMWR8-9) level 3C (L3C) product (2015-2024), version 2.00",
+        "verification_flags": [
+            "open",
+            "constrain_time",
+            "write_zarr"
+        ]
+    },
+    "esacci.LST.mon.L3C.LST.AHI.Himawari-9.HMWR9-0-05deg_1MONTHLY.2-00.22:00UTC": {
+        "data_type": "dataset",
+        "title": "ESA Land Surface Temperature Climate Change Initiative (LST_cci): Monthly Himawari (HMWR8-9) level 3C (L3C) product (2015-2024), version 2.00",
+        "verification_flags": [
+            "open",
+            "constrain_time",
+            "write_zarr"
+        ]
+    },
+    "esacci.LST.mon.L3C.LST.AHI.Himawari-9.HMWR9-0-05deg_1MONTHLY.2-00.23:00UTC": {
+        "data_type": "dataset",
+        "title": "ESA Land Surface Temperature Climate Change Initiative (LST_cci): Monthly Himawari (HMWR8-9) level 3C (L3C) product (2015-2024), version 2.00",
+        "verification_flags": [
+            "open",
+            "constrain_time",
+            "write_zarr"
+        ]
+    },
     "esacci.LST.mon.L3C.LST.ATSR-2.ERS-2.ATSR_2.3-00.DAY": {
         "data_type": "dataset",
         "title": "ESA Land Surface Temperature Climate Change Initiative (LST_cci): Monthly land surface temperature from ATSR-2 (Along-Track Scanning Radiometer 2),  level 3 collated (L3C) global product (1995-2013), version 3.00",
@@ -2332,6 +3004,158 @@
             "open",
             "constrain_time",
             "constrain_region",
+            "write_zarr"
+        ]
+    },
+    "esacci.LST.mon.L3C.LST.GOES-Imager-12-15.multi-platform.GOES12_13-0-05deg_1MONTHLY.2-00.00:00UTC": {
+        "data_type": "dataset",
+        "title": "ESA Land Surface Temperature Climate Change Initiative (LST_cci): Monthly Geostationary Operational Environmental Satellite (GOES12-13) level 3C (L3C) product (2004-2017), version 2.00",
+        "verification_flags": [
+            "open",
+            "constrain_time",
+            "constrain_region",
+            "write_zarr"
+        ]
+    },
+    "esacci.LST.mon.L3C.LST.GOES-Imager-12-15.multi-platform.GOES12_13-0-05deg_1MONTHLY.2-00.03:00UTC": {
+        "data_type": "dataset",
+        "title": "ESA Land Surface Temperature Climate Change Initiative (LST_cci): Monthly Geostationary Operational Environmental Satellite (GOES12-13) level 3C (L3C) product (2004-2017), version 2.00",
+        "verification_flags": [
+            "open",
+            "constrain_time",
+            "constrain_region",
+            "write_zarr"
+        ]
+    },
+    "esacci.LST.mon.L3C.LST.GOES-Imager-12-15.multi-platform.GOES12_13-0-05deg_1MONTHLY.2-00.06:00UTC": {
+        "data_type": "dataset",
+        "title": "ESA Land Surface Temperature Climate Change Initiative (LST_cci): Monthly Geostationary Operational Environmental Satellite (GOES12-13) level 3C (L3C) product (2004-2017), version 2.00",
+        "verification_flags": [
+            "open",
+            "constrain_time",
+            "constrain_region",
+            "write_zarr"
+        ]
+    },
+    "esacci.LST.mon.L3C.LST.GOES-Imager-12-15.multi-platform.GOES12_13-0-05deg_1MONTHLY.2-00.09:00UTC": {
+        "data_type": "dataset",
+        "title": "ESA Land Surface Temperature Climate Change Initiative (LST_cci): Monthly Geostationary Operational Environmental Satellite (GOES12-13) level 3C (L3C) product (2004-2017), version 2.00",
+        "verification_flags": [
+            "open",
+            "constrain_time",
+            "constrain_region",
+            "write_zarr"
+        ]
+    },
+    "esacci.LST.mon.L3C.LST.GOES-Imager-12-15.multi-platform.GOES12_13-0-05deg_1MONTHLY.2-00.12:00UTC": {
+        "data_type": "dataset",
+        "title": "ESA Land Surface Temperature Climate Change Initiative (LST_cci): Monthly Geostationary Operational Environmental Satellite (GOES12-13) level 3C (L3C) product (2004-2017), version 2.00",
+        "verification_flags": [
+            "open",
+            "constrain_time",
+            "constrain_region",
+            "write_zarr"
+        ]
+    },
+    "esacci.LST.mon.L3C.LST.GOES-Imager-12-15.multi-platform.GOES12_13-0-05deg_1MONTHLY.2-00.15:00UTC": {
+        "data_type": "dataset",
+        "title": "ESA Land Surface Temperature Climate Change Initiative (LST_cci): Monthly Geostationary Operational Environmental Satellite (GOES12-13) level 3C (L3C) product (2004-2017), version 2.00",
+        "verification_flags": [
+            "open",
+            "constrain_time",
+            "constrain_region",
+            "write_zarr"
+        ]
+    },
+    "esacci.LST.mon.L3C.LST.GOES-Imager-12-15.multi-platform.GOES12_13-0-05deg_1MONTHLY.2-00.18:00UTC": {
+        "data_type": "dataset",
+        "title": "ESA Land Surface Temperature Climate Change Initiative (LST_cci): Monthly Geostationary Operational Environmental Satellite (GOES12-13) level 3C (L3C) product (2004-2017), version 2.00",
+        "verification_flags": [
+            "open",
+            "constrain_time",
+            "constrain_region",
+            "write_zarr"
+        ]
+    },
+    "esacci.LST.mon.L3C.LST.GOES-Imager-12-15.multi-platform.GOES12_13-0-05deg_1MONTHLY.2-00.21:00UTC": {
+        "data_type": "dataset",
+        "title": "ESA Land Surface Temperature Climate Change Initiative (LST_cci): Monthly Geostationary Operational Environmental Satellite (GOES12-13) level 3C (L3C) product (2004-2017), version 2.00",
+        "verification_flags": [
+            "open",
+            "constrain_time",
+            "constrain_region",
+            "write_zarr"
+        ]
+    },
+    "esacci.LST.mon.L3C.LST.JAMI.multi-platform.MTSAT1_2-0-05deg_1MONTHLY.2-00.00:00UTC": {
+        "data_type": "dataset",
+        "title": "ESA Land Surface Temperature Climate Change Initiative (LST_cci): Monthly Multi-Functional Transport Satellite (MTSAT1-2) level 3C (L3C) product (2009-2015), version 2.00",
+        "verification_flags": [
+            "open",
+            "constrain_time",
+            "write_zarr"
+        ]
+    },
+    "esacci.LST.mon.L3C.LST.JAMI.multi-platform.MTSAT1_2-0-05deg_1MONTHLY.2-00.03:00UTC": {
+        "data_type": "dataset",
+        "title": "ESA Land Surface Temperature Climate Change Initiative (LST_cci): Monthly Multi-Functional Transport Satellite (MTSAT1-2) level 3C (L3C) product (2009-2015), version 2.00",
+        "verification_flags": [
+            "open",
+            "constrain_time",
+            "write_zarr"
+        ]
+    },
+    "esacci.LST.mon.L3C.LST.JAMI.multi-platform.MTSAT1_2-0-05deg_1MONTHLY.2-00.06:00UTC": {
+        "data_type": "dataset",
+        "title": "ESA Land Surface Temperature Climate Change Initiative (LST_cci): Monthly Multi-Functional Transport Satellite (MTSAT1-2) level 3C (L3C) product (2009-2015), version 2.00",
+        "verification_flags": [
+            "open",
+            "constrain_time",
+            "write_zarr"
+        ]
+    },
+    "esacci.LST.mon.L3C.LST.JAMI.multi-platform.MTSAT1_2-0-05deg_1MONTHLY.2-00.09:00UTC": {
+        "data_type": "dataset",
+        "title": "ESA Land Surface Temperature Climate Change Initiative (LST_cci): Monthly Multi-Functional Transport Satellite (MTSAT1-2) level 3C (L3C) product (2009-2015), version 2.00",
+        "verification_flags": [
+            "open",
+            "constrain_time",
+            "write_zarr"
+        ]
+    },
+    "esacci.LST.mon.L3C.LST.JAMI.multi-platform.MTSAT1_2-0-05deg_1MONTHLY.2-00.12:00UTC": {
+        "data_type": "dataset",
+        "title": "ESA Land Surface Temperature Climate Change Initiative (LST_cci): Monthly Multi-Functional Transport Satellite (MTSAT1-2) level 3C (L3C) product (2009-2015), version 2.00",
+        "verification_flags": [
+            "open",
+            "constrain_time",
+            "write_zarr"
+        ]
+    },
+    "esacci.LST.mon.L3C.LST.JAMI.multi-platform.MTSAT1_2-0-05deg_1MONTHLY.2-00.15:00UTC": {
+        "data_type": "dataset",
+        "title": "ESA Land Surface Temperature Climate Change Initiative (LST_cci): Monthly Multi-Functional Transport Satellite (MTSAT1-2) level 3C (L3C) product (2009-2015), version 2.00",
+        "verification_flags": [
+            "open",
+            "constrain_time",
+            "write_zarr"
+        ]
+    },
+    "esacci.LST.mon.L3C.LST.JAMI.multi-platform.MTSAT1_2-0-05deg_1MONTHLY.2-00.18:00UTC": {
+        "data_type": "dataset",
+        "title": "ESA Land Surface Temperature Climate Change Initiative (LST_cci): Monthly Multi-Functional Transport Satellite (MTSAT1-2) level 3C (L3C) product (2009-2015), version 2.00",
+        "verification_flags": [
+            "open",
+            "constrain_time",
+            "write_zarr"
+        ]
+    },
+    "esacci.LST.mon.L3C.LST.JAMI.multi-platform.MTSAT1_2-0-05deg_1MONTHLY.2-00.21:00UTC": {
+        "data_type": "dataset",
+        "title": "ESA Land Surface Temperature Climate Change Initiative (LST_cci): Monthly Multi-Functional Transport Satellite (MTSAT1-2) level 3C (L3C) product (2009-2015), version 2.00",
+        "verification_flags": [
+            "open",
+            "constrain_time",
             "write_zarr"
         ]
     },
@@ -2555,6 +3379,53 @@
             "write_zarr"
         ]
     },
+    "esacci.LST.satellite-orbit-frequency.L3U.LST.ABI.GOES-16.GOES16-0-05deg.2-01.r1": {
+        "data_type": "dataset",
+        "title": "ESA Land Surface Temperature Climate Change Initiative (LST_cci): Geostationary Operational Environmental Satellite - R series (GOES-R) level 3 (L3U) product (2018-2024), version 2.01",
+        "verification_flags": [
+            "open",
+            "constrain_time",
+            "constrain_region",
+            "write_zarr"
+        ]
+    },
+    "esacci.LST.satellite-orbit-frequency.L3U.LST.AHI.Himawari-8.HMWR8-0-05deg.2-00.r1": {
+        "data_type": "dataset",
+        "title": "ESA Land Surface Temperature Climate Change Initiative (LST_cci): Himawari (HMWR8-9) level 3 (L3U) product (2015-2024), version 2.00",
+        "verification_flags": [
+            "open",
+            "constrain_time",
+            "write_zarr"
+        ]
+    },
+    "esacci.LST.satellite-orbit-frequency.L3U.LST.AHI.Himawari-9.HMWR9-0-05deg.2-00.r1": {
+        "data_type": "dataset",
+        "title": "ESA Land Surface Temperature Climate Change Initiative (LST_cci): Himawari (HMWR8-9) level 3 (L3U) product (2015-2024), version 2.00",
+        "verification_flags": [
+            "open",
+            "constrain_time",
+            "write_zarr"
+        ]
+    },
+    "esacci.LST.satellite-orbit-frequency.L3U.LST.GOES-Imager-12-15.multi-platform.GOES12_13-0-05deg.2-00.r1": {
+        "data_type": "dataset",
+        "title": "ESA Land Surface Temperature Climate Change Initiative (LST_cci): Geostationary Operational Environmental Satellite (GOES12-13) level 3 (L3U) product (2004-2017), version 2.00",
+        "verification_flags": [
+            "open",
+            "constrain_time",
+            "constrain_region",
+            "write_zarr"
+        ]
+    },
+    "esacci.LST.satellite-orbit-frequency.L3U.LST.JAMI.multi-platform.MTSAT1_2-0-05deg.2-00.r1": {
+        "data_type": "dataset",
+        "title": "ESA Land Surface Temperature Climate Change Initiative (LST_cci): Multi-Functional Transport Satellite (MTSAT1-2) level 3 (L3U) product (2009-2015), version 2.00",
+        "verification_flags": [
+            "open",
+            "constrain_time",
+            "write_zarr"
+        ]
+    },
     "esacci.LST.yr.L3C.LST.multi-sensor.multi-platform.SSMI_SSMIS.v2-33.ASC": {
         "data_type": "dataset",
         "title": "ESA Land Surface Temperature Climate Change Initiative (LST_cci): All-weather MicroWave Land Surface Temperature (MW-LST) global data record (1996-2020), v2.33",
@@ -2585,15 +3456,6 @@
             "write_zarr"
         ]
     },
-    "esacci.OC.5-days.L3S.CHLOR_A.multi-sensor.multi-platform.MERGED.6-0.sinusoidal": {
-        "data_type": "dataset",
-        "title": "ESA Ocean Colour Climate Change Initiative (Ocean_Colour_cci): Global chlorophyll-a data products gridded on a sinusoidal projection at 4km resolution, Version 6.0",
-        "verification_flags": [
-            "open",
-            "constrain_time",
-            "write_zarr"
-        ]
-    },
     "esacci.OC.5-days.L3S.IOP.multi-sensor.multi-platform.MERGED.6-0.geographic": {
         "data_type": "dataset",
         "title": "ESA Ocean Colour Climate Change Initiative (Ocean_Colour_cci): Global dataset of inherent optical properties (IOP) gridded on a geographic projection at 4km resolution, Version 6.0",
@@ -2601,15 +3463,6 @@
             "open",
             "constrain_time",
             "constrain_region",
-            "write_zarr"
-        ]
-    },
-    "esacci.OC.5-days.L3S.IOP.multi-sensor.multi-platform.MERGED.6-0.sinusoidal": {
-        "data_type": "dataset",
-        "title": "ESA Ocean Colour Climate Change Initiative (Ocean_Colour_cci): Global dataset of inherent optical properties (IOP) gridded on a sinusoidal projection at 4km resolution, Version 6.0",
-        "verification_flags": [
-            "open",
-            "constrain_time",
             "write_zarr"
         ]
     },
@@ -2623,15 +3476,6 @@
             "write_zarr"
         ]
     },
-    "esacci.OC.5-days.L3S.K_490.multi-sensor.multi-platform.MERGED.6-0.sinusoidal": {
-        "data_type": "dataset",
-        "title": "ESA Ocean Colour Climate Change Initiative (Ocean_Colour_cci): Global attenuation coefficient for downwelling irradiance (Kd490) gridded on a sinusoidal projection at 4km resolution, Version 6.0",
-        "verification_flags": [
-            "open",
-            "constrain_time",
-            "write_zarr"
-        ]
-    },
     "esacci.OC.5-days.L3S.OC_PRODUCTS.multi-sensor.multi-platform.MERGED.6-0.geographic": {
         "data_type": "dataset",
         "title": "ESA Ocean Colour Climate Change Initiative (Ocean_Colour_cci): Global ocean colour data products gridded on a geographic projection (All Products) at 4km resolution, Version 6.0",
@@ -2639,15 +3483,6 @@
             "open",
             "constrain_time",
             "constrain_region",
-            "write_zarr"
-        ]
-    },
-    "esacci.OC.5-days.L3S.OC_PRODUCTS.multi-sensor.multi-platform.MERGED.6-0.sinusoidal": {
-        "data_type": "dataset",
-        "title": "ESA Ocean Colour Climate Change Initiative (Ocean_Colour_cci): Global ocean colour data products gridded on a sinusoidal projection (All Products) at 4km resolution, Version 6.0",
-        "verification_flags": [
-            "open",
-            "constrain_time",
             "write_zarr"
         ]
     },
@@ -2661,15 +3496,6 @@
             "write_zarr"
         ]
     },
-    "esacci.OC.5-days.L3S.RRS.multi-sensor.multi-platform.MERGED.6-0.sinusoidal": {
-        "data_type": "dataset",
-        "title": "ESA Ocean Colour Climate Change Initiative (Ocean_Colour_cci): Global remote sensing reflectance gridded on a sinusoidal projection at 4km resolution, Version 6.0",
-        "verification_flags": [
-            "open",
-            "constrain_time",
-            "write_zarr"
-        ]
-    },
     "esacci.OC.8-days.L3S.CHLOR_A.multi-sensor.multi-platform.MERGED.6-0.geographic": {
         "data_type": "dataset",
         "title": "ESA Ocean Colour Climate Change Initiative (Ocean_Colour_cci): Global chlorophyll-a data products gridded on a geographic projection at 4km resolution, Version 6.0",
@@ -2677,15 +3503,6 @@
             "open",
             "constrain_time",
             "constrain_region",
-            "write_zarr"
-        ]
-    },
-    "esacci.OC.8-days.L3S.CHLOR_A.multi-sensor.multi-platform.MERGED.6-0.sinusoidal": {
-        "data_type": "dataset",
-        "title": "ESA Ocean Colour Climate Change Initiative (Ocean_Colour_cci): Global chlorophyll-a data products gridded on a sinusoidal projection at 4km resolution, Version 6.0",
-        "verification_flags": [
-            "open",
-            "constrain_time",
             "write_zarr"
         ]
     },
@@ -2699,15 +3516,6 @@
             "write_zarr"
         ]
     },
-    "esacci.OC.8-days.L3S.IOP.multi-sensor.multi-platform.MERGED.6-0.sinusoidal": {
-        "data_type": "dataset",
-        "title": "ESA Ocean Colour Climate Change Initiative (Ocean_Colour_cci): Global dataset of inherent optical properties (IOP) gridded on a sinusoidal projection at 4km resolution, Version 6.0",
-        "verification_flags": [
-            "open",
-            "constrain_time",
-            "write_zarr"
-        ]
-    },
     "esacci.OC.8-days.L3S.K_490.multi-sensor.multi-platform.MERGED.6-0.geographic": {
         "data_type": "dataset",
         "title": "ESA Ocean Colour Climate Change Initiative (Ocean_Colour_cci): Global attenuation coefficient for downwelling irradiance (Kd490) gridded on a geographic projection at 4km resolution, Version 6.0",
@@ -2715,15 +3523,6 @@
             "open",
             "constrain_time",
             "constrain_region",
-            "write_zarr"
-        ]
-    },
-    "esacci.OC.8-days.L3S.K_490.multi-sensor.multi-platform.MERGED.6-0.sinusoidal": {
-        "data_type": "dataset",
-        "title": "ESA Ocean Colour Climate Change Initiative (Ocean_Colour_cci): Global attenuation coefficient for downwelling irradiance (Kd490) gridded on a sinusoidal projection at 4km resolution, Version 6.0",
-        "verification_flags": [
-            "open",
-            "constrain_time",
             "write_zarr"
         ]
     },
@@ -2737,14 +3536,6 @@
             "write_zarr"
         ]
     },
-    "esacci.OC.8-days.L3S.OC_PRODUCTS.multi-sensor.multi-platform.MERGED.6-0.sinusoidal": {
-        "data_type": "dataset",
-        "title": "ESA Ocean Colour Climate Change Initiative (Ocean_Colour_cci): Global ocean colour data products gridded on a sinusoidal projection (All Products) at 4km resolution, Version 6.0",
-        "verification_flags": [
-            "open",
-            "constrain_time"
-        ]
-    },
     "esacci.OC.8-days.L3S.RRS.multi-sensor.multi-platform.MERGED.6-0.geographic": {
         "data_type": "dataset",
         "title": "ESA Ocean Colour Climate Change Initiative (Ocean_Colour_cci): Global remote sensing reflectance gridded on a geographic projection at 4km resolution, Version 6.0",
@@ -2752,15 +3543,6 @@
             "open",
             "constrain_time",
             "constrain_region",
-            "write_zarr"
-        ]
-    },
-    "esacci.OC.8-days.L3S.RRS.multi-sensor.multi-platform.MERGED.6-0.sinusoidal": {
-        "data_type": "dataset",
-        "title": "ESA Ocean Colour Climate Change Initiative (Ocean_Colour_cci): Global remote sensing reflectance gridded on a sinusoidal projection at 4km resolution, Version 6.0",
-        "verification_flags": [
-            "open",
-            "constrain_time",
             "write_zarr"
         ]
     },
@@ -2774,15 +3556,6 @@
             "write_zarr"
         ]
     },
-    "esacci.OC.day.L3S.CHLOR_A.multi-sensor.multi-platform.MERGED.6-0.sinusoidal": {
-        "data_type": "dataset",
-        "title": "ESA Ocean Colour Climate Change Initiative (Ocean_Colour_cci): Global chlorophyll-a data products gridded on a sinusoidal projection at 4km resolution, Version 6.0",
-        "verification_flags": [
-            "open",
-            "constrain_time",
-            "write_zarr"
-        ]
-    },
     "esacci.OC.day.L3S.IOP.multi-sensor.multi-platform.MERGED.6-0.geographic": {
         "data_type": "dataset",
         "title": "ESA Ocean Colour Climate Change Initiative (Ocean_Colour_cci): Global dataset of inherent optical properties (IOP) gridded on a geographic projection at 4km resolution, Version 6.0",
@@ -2790,15 +3563,6 @@
             "open",
             "constrain_time",
             "constrain_region",
-            "write_zarr"
-        ]
-    },
-    "esacci.OC.day.L3S.IOP.multi-sensor.multi-platform.MERGED.6-0.sinusoidal": {
-        "data_type": "dataset",
-        "title": "ESA Ocean Colour Climate Change Initiative (Ocean_Colour_cci): Global dataset of inherent optical properties (IOP) gridded on a sinusoidal projection at 4km resolution, Version 6.0",
-        "verification_flags": [
-            "open",
-            "constrain_time",
             "write_zarr"
         ]
     },
@@ -2812,15 +3576,6 @@
             "write_zarr"
         ]
     },
-    "esacci.OC.day.L3S.K_490.multi-sensor.multi-platform.MERGED.6-0.sinusoidal": {
-        "data_type": "dataset",
-        "title": "ESA Ocean Colour Climate Change Initiative (Ocean_Colour_cci): Global attenuation coefficient for downwelling irradiance (Kd490) gridded on a sinusoidal projection at 4km resolution, Version 6.0",
-        "verification_flags": [
-            "open",
-            "constrain_time",
-            "write_zarr"
-        ]
-    },
     "esacci.OC.day.L3S.OC_PRODUCTS.multi-sensor.multi-platform.MERGED.6-0.geographic": {
         "data_type": "dataset",
         "title": "ESA Ocean Colour Climate Change Initiative (Ocean_Colour_cci): Global ocean colour data products gridded on a geographic projection (All Products) at 4km resolution, Version 6.0",
@@ -2828,15 +3583,6 @@
             "open",
             "constrain_time",
             "constrain_region",
-            "write_zarr"
-        ]
-    },
-    "esacci.OC.day.L3S.OC_PRODUCTS.multi-sensor.multi-platform.MERGED.6-0.sinusoidal": {
-        "data_type": "dataset",
-        "title": "ESA Ocean Colour Climate Change Initiative (Ocean_Colour_cci): Global ocean colour data products gridded on a sinusoidal projection (All Products) at 4km resolution, Version 6.0",
-        "verification_flags": [
-            "open",
-            "constrain_time",
             "write_zarr"
         ]
     },
@@ -2850,15 +3596,6 @@
             "write_zarr"
         ]
     },
-    "esacci.OC.day.L3S.RRS.multi-sensor.multi-platform.MERGED.6-0.sinusoidal": {
-        "data_type": "dataset",
-        "title": "ESA Ocean Colour Climate Change Initiative (Ocean_Colour_cci): Global remote sensing reflectance gridded on a sinusoidal projection at 4km resolution, Version 6.0",
-        "verification_flags": [
-            "open",
-            "constrain_time",
-            "write_zarr"
-        ]
-    },
     "esacci.OC.mon.L3S.CHLOR_A.multi-sensor.multi-platform.MERGED.6-0.geographic": {
         "data_type": "dataset",
         "title": "ESA Ocean Colour Climate Change Initiative (Ocean_Colour_cci): Global chlorophyll-a data products gridded on a geographic projection at 4km resolution, Version 6.0",
@@ -2866,15 +3603,6 @@
             "open",
             "constrain_time",
             "constrain_region",
-            "write_zarr"
-        ]
-    },
-    "esacci.OC.mon.L3S.CHLOR_A.multi-sensor.multi-platform.MERGED.6-0.sinusoidal": {
-        "data_type": "dataset",
-        "title": "ESA Ocean Colour Climate Change Initiative (Ocean_Colour_cci): Global chlorophyll-a data products gridded on a sinusoidal projection at 4km resolution, Version 6.0",
-        "verification_flags": [
-            "open",
-            "constrain_time",
             "write_zarr"
         ]
     },
@@ -2888,15 +3616,6 @@
             "write_zarr"
         ]
     },
-    "esacci.OC.mon.L3S.IOP.multi-sensor.multi-platform.MERGED.6-0.sinusoidal": {
-        "data_type": "dataset",
-        "title": "ESA Ocean Colour Climate Change Initiative (Ocean_Colour_cci): Global dataset of inherent optical properties (IOP) gridded on a sinusoidal projection at 4km resolution, Version 6.0",
-        "verification_flags": [
-            "open",
-            "constrain_time",
-            "write_zarr"
-        ]
-    },
     "esacci.OC.mon.L3S.K_490.multi-sensor.multi-platform.MERGED.6-0.geographic": {
         "data_type": "dataset",
         "title": "ESA Ocean Colour Climate Change Initiative (Ocean_Colour_cci): Global attenuation coefficient for downwelling irradiance (Kd490) gridded on a geographic projection at 4km resolution, Version 6.0",
@@ -2904,15 +3623,6 @@
             "open",
             "constrain_time",
             "constrain_region",
-            "write_zarr"
-        ]
-    },
-    "esacci.OC.mon.L3S.K_490.multi-sensor.multi-platform.MERGED.6-0.sinusoidal": {
-        "data_type": "dataset",
-        "title": "ESA Ocean Colour Climate Change Initiative (Ocean_Colour_cci): Global attenuation coefficient for downwelling irradiance (Kd490) gridded on a sinusoidal projection at 4km resolution, Version 6.0",
-        "verification_flags": [
-            "open",
-            "constrain_time",
             "write_zarr"
         ]
     },
@@ -2926,15 +3636,6 @@
             "write_zarr"
         ]
     },
-    "esacci.OC.mon.L3S.OC_PRODUCTS.multi-sensor.multi-platform.MERGED.6-0.sinusoidal": {
-        "data_type": "dataset",
-        "title": "ESA Ocean Colour Climate Change Initiative (Ocean_Colour_cci): Global ocean colour data products gridded on a sinusoidal projection (All Products) at 4km resolution, Version 6.0",
-        "verification_flags": [
-            "open",
-            "constrain_time",
-            "write_zarr"
-        ]
-    },
     "esacci.OC.mon.L3S.RRS.multi-sensor.multi-platform.MERGED.6-0.geographic": {
         "data_type": "dataset",
         "title": "ESA Ocean Colour Climate Change Initiative (Ocean_Colour_cci): Global remote sensing reflectance gridded on a geographic projection at 4km resolution, Version 6.0",
@@ -2942,15 +3643,6 @@
             "open",
             "constrain_time",
             "constrain_region",
-            "write_zarr"
-        ]
-    },
-    "esacci.OC.mon.L3S.RRS.multi-sensor.multi-platform.MERGED.6-0.sinusoidal": {
-        "data_type": "dataset",
-        "title": "ESA Ocean Colour Climate Change Initiative (Ocean_Colour_cci): Global remote sensing reflectance gridded on a sinusoidal projection at 4km resolution, Version 6.0",
-        "verification_flags": [
-            "open",
-            "constrain_time",
             "write_zarr"
         ]
     },
@@ -2964,15 +3656,6 @@
             "write_zarr"
         ]
     },
-    "esacci.OC.yr.L3S.CHLOR_A.multi-sensor.multi-platform.MERGED.6-0.sinusoidal": {
-        "data_type": "dataset",
-        "title": "ESA Ocean Colour Climate Change Initiative (Ocean_Colour_cci): Global chlorophyll-a data products gridded on a sinusoidal projection at 4km resolution, Version 6.0",
-        "verification_flags": [
-            "open",
-            "constrain_time",
-            "write_zarr"
-        ]
-    },
     "esacci.OC.yr.L3S.IOP.multi-sensor.multi-platform.MERGED.6-0.geographic": {
         "data_type": "dataset",
         "title": "ESA Ocean Colour Climate Change Initiative (Ocean_Colour_cci): Global dataset of inherent optical properties (IOP) gridded on a geographic projection at 4km resolution, Version 6.0",
@@ -2980,15 +3663,6 @@
             "open",
             "constrain_time",
             "constrain_region",
-            "write_zarr"
-        ]
-    },
-    "esacci.OC.yr.L3S.IOP.multi-sensor.multi-platform.MERGED.6-0.sinusoidal": {
-        "data_type": "dataset",
-        "title": "ESA Ocean Colour Climate Change Initiative (Ocean_Colour_cci): Global dataset of inherent optical properties (IOP) gridded on a sinusoidal projection at 4km resolution, Version 6.0",
-        "verification_flags": [
-            "open",
-            "constrain_time",
             "write_zarr"
         ]
     },
@@ -3002,15 +3676,6 @@
             "write_zarr"
         ]
     },
-    "esacci.OC.yr.L3S.K_490.multi-sensor.multi-platform.MERGED.6-0.sinusoidal": {
-        "data_type": "dataset",
-        "title": "ESA Ocean Colour Climate Change Initiative (Ocean_Colour_cci): Global attenuation coefficient for downwelling irradiance (Kd490) gridded on a sinusoidal projection at 4km resolution, Version 6.0",
-        "verification_flags": [
-            "open",
-            "constrain_time",
-            "write_zarr"
-        ]
-    },
     "esacci.OC.yr.L3S.OC_PRODUCTS.multi-sensor.multi-platform.MERGED.6-0.geographic": {
         "data_type": "dataset",
         "title": "ESA Ocean Colour Climate Change Initiative (Ocean_Colour_cci): Global ocean colour data products gridded on a geographic projection (All Products) at 4km resolution, Version 6.0",
@@ -3021,15 +3686,6 @@
             "write_zarr"
         ]
     },
-    "esacci.OC.yr.L3S.OC_PRODUCTS.multi-sensor.multi-platform.MERGED.6-0.sinusoidal": {
-        "data_type": "dataset",
-        "title": "ESA Ocean Colour Climate Change Initiative (Ocean_Colour_cci): Global ocean colour data products gridded on a sinusoidal projection (All Products) at 4km resolution, Version 6.0",
-        "verification_flags": [
-            "open",
-            "constrain_time",
-            "write_zarr"
-        ]
-    },
     "esacci.OC.yr.L3S.RRS.multi-sensor.multi-platform.MERGED.6-0.geographic": {
         "data_type": "dataset",
         "title": "ESA Ocean Colour Climate Change Initiative (Ocean_Colour_cci): Global remote sensing reflectance gridded on a geographic projection at 4km resolution, Version 6.0",
@@ -3037,15 +3693,6 @@
             "open",
             "constrain_time",
             "constrain_region",
-            "write_zarr"
-        ]
-    },
-    "esacci.OC.yr.L3S.RRS.multi-sensor.multi-platform.MERGED.6-0.sinusoidal": {
-        "data_type": "dataset",
-        "title": "ESA Ocean Colour Climate Change Initiative (Ocean_Colour_cci): Global remote sensing reflectance gridded on a sinusoidal projection at 4km resolution, Version 6.0",
-        "verification_flags": [
-            "open",
-            "constrain_time",
             "write_zarr"
         ]
     },
@@ -3433,6 +4080,26 @@
             "write_zarr"
         ]
     },
+    "esacci.PREC.mon.L3C.NO2.GOME.ERS-2.ERS2_GOME1_DLR-0180x0360_1M.v1-1.r1": {
+        "data_type": "dataset",
+        "title": "ESA Precursors for Aerosols and Ozone Climate Change Initiative (Precursors_cci): Precursors morning GOME NO2 L3 data products, version 1.1",
+        "verification_flags": [
+            "open",
+            "constrain_time",
+            "constrain_region",
+            "write_zarr"
+        ]
+    },
+    "esacci.PREC.mon.L3C.NO2.GOME.ERS-2.ERS2_GOME1_DLR-0360x0720_1M.v1-1.r1": {
+        "data_type": "dataset",
+        "title": "ESA Precursors for Aerosols and Ozone Climate Change Initiative (Precursors_cci): Precursors morning GOME NO2 L3 data products, version 1.1",
+        "verification_flags": [
+            "open",
+            "constrain_time",
+            "constrain_region",
+            "write_zarr"
+        ]
+    },
     "esacci.PREC.mon.L3C.NO2.OMI.Aura.AURA_OMI_KNMI-0091x0144_1M.fv1-0.r1": {
         "data_type": "dataset",
         "title": "ESA Precursors for Aerosols and Ozone Climate Change Initiative (Precursors_cci): OMI monthly mean level 3 tropospheric nitrogen dioxide (NO2) version 1.0 October 2004 - March 2021",
@@ -3466,6 +4133,26 @@
     "esacci.PREC.mon.L3C.NO2.OMI.Aura.AURA_OMI_KNMI-0900x1800_1M.fv1-0.r1": {
         "data_type": "dataset",
         "title": "ESA Precursors for Aerosols and Ozone Climate Change Initiative (Precursors_cci): OMI monthly mean level 3 tropospheric nitrogen dioxide (NO2) version 1.0 October 2004 - March 2021",
+        "verification_flags": [
+            "open",
+            "constrain_time",
+            "constrain_region",
+            "write_zarr"
+        ]
+    },
+    "esacci.PREC.mon.L3C.NO2.SCIAMACHY.Envisat.ENVISAT_SCIAMACHY_DLR-0180x0360_1M.v1-1.r1": {
+        "data_type": "dataset",
+        "title": "ESA Precursors for Aerosols and Ozone Climate Change Initiative (Precursors_cci): Precursors morning SCIAMACHY NO2 L3 data products, version 1.1",
+        "verification_flags": [
+            "open",
+            "constrain_time",
+            "constrain_region",
+            "write_zarr"
+        ]
+    },
+    "esacci.PREC.mon.L3C.NO2.SCIAMACHY.Envisat.ENVISAT_SCIAMACHY_DLR-0360x0720_1M.v1-1.r1": {
+        "data_type": "dataset",
+        "title": "ESA Precursors for Aerosols and Ozone Climate Change Initiative (Precursors_cci): Precursors morning SCIAMACHY NO2 L3 data products, version 1.1",
         "verification_flags": [
             "open",
             "constrain_time",
@@ -5514,139 +6201,72 @@
     "esacci.SST.satellite-orbit-frequency.L2P.SSTskin.AATSR.Envisat.AATSR.2-1.r1": {
         "data_type": "dataset",
         "title": "ESA Sea Surface Temperature Climate Change Initiative (SST_cci): Along-Track Scanning Radiometer (ATSR) Level 2 Preprocessed (L2P) Climate Data Record, version 2.1",
-        "verification_flags": [
-            "open",
-            "constrain_time",
-            "constrain_region"
-        ]
+        "verification_flags": []
     },
     "esacci.SST.satellite-orbit-frequency.L2P.SSTskin.ATSR-2.ERS-2.ATSR2.2-1.r1": {
         "data_type": "dataset",
         "title": "ESA Sea Surface Temperature Climate Change Initiative (SST_cci): Along-Track Scanning Radiometer (ATSR) Level 2 Preprocessed (L2P) Climate Data Record, version 2.1",
-        "verification_flags": [
-            "open",
-            "constrain_time",
-            "constrain_region",
-            "write_zarr"
-        ]
+        "verification_flags": []
     },
     "esacci.SST.satellite-orbit-frequency.L2P.SSTskin.ATSR.ERS-1.ATSR1.2-1.r1": {
         "data_type": "dataset",
         "title": "ESA Sea Surface Temperature Climate Change Initiative (SST_cci): Along-Track Scanning Radiometer (ATSR) Level 2 Preprocessed (L2P) Climate Data Record, version 2.1",
-        "verification_flags": [
-            "open",
-            "constrain_time",
-            "constrain_region",
-            "write_zarr"
-        ]
+        "verification_flags": []
     },
     "esacci.SST.satellite-orbit-frequency.L2P.SSTskin.AVHRR-2.NOAA-11.AVHRR11_G.2-1.r1": {
         "data_type": "dataset",
         "title": "ESA Sea Surface Temperature Climate Change Initiative (SST_cci): Advanced Very High Resolution Radiometer (AVHRR) Level 2 Preprocessed (L2P) Climate Data Record, version 2.1",
-        "verification_flags": [
-            "open",
-            "constrain_time",
-            "constrain_region",
-            "write_zarr"
-        ]
+        "verification_flags": []
     },
     "esacci.SST.satellite-orbit-frequency.L2P.SSTskin.AVHRR-2.NOAA-12.AVHRR12_G.2-1.r1": {
         "data_type": "dataset",
         "title": "ESA Sea Surface Temperature Climate Change Initiative (SST_cci): Advanced Very High Resolution Radiometer (AVHRR) Level 2 Preprocessed (L2P) Climate Data Record, version 2.1",
-        "verification_flags": [
-            "open",
-            "constrain_time",
-            "constrain_region",
-            "write_zarr"
-        ]
+        "verification_flags": []
     },
     "esacci.SST.satellite-orbit-frequency.L2P.SSTskin.AVHRR-2.NOAA-14.AVHRR14_G.2-1.r1": {
         "data_type": "dataset",
         "title": "ESA Sea Surface Temperature Climate Change Initiative (SST_cci): Advanced Very High Resolution Radiometer (AVHRR) Level 2 Preprocessed (L2P) Climate Data Record, version 2.1",
-        "verification_flags": [
-            "open",
-            "constrain_time",
-            "constrain_region",
-            "write_zarr"
-        ]
+        "verification_flags": []
     },
     "esacci.SST.satellite-orbit-frequency.L2P.SSTskin.AVHRR-2.NOAA-7.AVHRR07_G.2-1.r1": {
         "data_type": "dataset",
         "title": "ESA Sea Surface Temperature Climate Change Initiative (SST_cci): Advanced Very High Resolution Radiometer (AVHRR) Level 2 Preprocessed (L2P) Climate Data Record, version 2.1",
-        "verification_flags": [
-            "open",
-            "constrain_time",
-            "constrain_region"
-        ]
+        "verification_flags": []
     },
     "esacci.SST.satellite-orbit-frequency.L2P.SSTskin.AVHRR-2.NOAA-9.AVHRR09_G.2-1.r1": {
         "data_type": "dataset",
         "title": "ESA Sea Surface Temperature Climate Change Initiative (SST_cci): Advanced Very High Resolution Radiometer (AVHRR) Level 2 Preprocessed (L2P) Climate Data Record, version 2.1",
-        "verification_flags": [
-            "open",
-            "constrain_time",
-            "constrain_region",
-            "write_zarr"
-        ]
+        "verification_flags": []
     },
     "esacci.SST.satellite-orbit-frequency.L2P.SSTskin.AVHRR-3.Metop-A.AVHRRMTA_G.2-1.r1": {
         "data_type": "dataset",
         "title": "ESA Sea Surface Temperature Climate Change Initiative (SST_cci): Advanced Very High Resolution Radiometer (AVHRR) Level 2 Preprocessed (L2P) Climate Data Record, version 2.1",
-        "verification_flags": [
-            "open",
-            "constrain_time",
-            "constrain_region"
-        ]
+        "verification_flags": []
     },
     "esacci.SST.satellite-orbit-frequency.L2P.SSTskin.AVHRR-3.NOAA-15.AVHRR15_G.2-1.r1": {
         "data_type": "dataset",
         "title": "ESA Sea Surface Temperature Climate Change Initiative (SST_cci): Advanced Very High Resolution Radiometer (AVHRR) Level 2 Preprocessed (L2P) Climate Data Record, version 2.1",
-        "verification_flags": [
-            "open",
-            "constrain_time",
-            "constrain_region",
-            "write_zarr"
-        ]
+        "verification_flags": []
     },
     "esacci.SST.satellite-orbit-frequency.L2P.SSTskin.AVHRR-3.NOAA-16.AVHRR16_G.2-1.r1": {
         "data_type": "dataset",
         "title": "ESA Sea Surface Temperature Climate Change Initiative (SST_cci): Advanced Very High Resolution Radiometer (AVHRR) Level 2 Preprocessed (L2P) Climate Data Record, version 2.1",
-        "verification_flags": [
-            "open",
-            "constrain_time",
-            "constrain_region",
-            "write_zarr"
-        ]
+        "verification_flags": []
     },
     "esacci.SST.satellite-orbit-frequency.L2P.SSTskin.AVHRR-3.NOAA-17.AVHRR17_G.2-1.r1": {
         "data_type": "dataset",
         "title": "ESA Sea Surface Temperature Climate Change Initiative (SST_cci): Advanced Very High Resolution Radiometer (AVHRR) Level 2 Preprocessed (L2P) Climate Data Record, version 2.1",
-        "verification_flags": [
-            "open",
-            "constrain_time",
-            "constrain_region",
-            "write_zarr"
-        ]
+        "verification_flags": []
     },
     "esacci.SST.satellite-orbit-frequency.L2P.SSTskin.AVHRR-3.NOAA-18.AVHRR18_G.2-1.r1": {
         "data_type": "dataset",
         "title": "ESA Sea Surface Temperature Climate Change Initiative (SST_cci): Advanced Very High Resolution Radiometer (AVHRR) Level 2 Preprocessed (L2P) Climate Data Record, version 2.1",
-        "verification_flags": [
-            "open",
-            "constrain_time",
-            "constrain_region",
-            "write_zarr"
-        ]
+        "verification_flags": []
     },
     "esacci.SST.satellite-orbit-frequency.L2P.SSTskin.AVHRR-3.NOAA-19.AVHRR19_G.2-1.r1": {
         "data_type": "dataset",
         "title": "ESA Sea Surface Temperature Climate Change Initiative (SST_cci): Advanced Very High Resolution Radiometer (AVHRR) Level 2 Preprocessed (L2P) Climate Data Record, version 2.1",
-        "verification_flags": [
-            "open",
-            "constrain_time",
-            "constrain_region",
-            "write_zarr"
-        ]
+        "verification_flags": []
     },
     "esacci.SST.satellite-orbit-frequency.L3U.SSTskin.AATSR.Envisat.AATSR.2-1.r1": {
         "data_type": "dataset",

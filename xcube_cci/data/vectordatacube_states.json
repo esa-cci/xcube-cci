@@ -17,7 +17,8 @@
         "data_type": "vectordatacube",
         "title": "ESA Greenland Ice Sheet Climate Change Initiative (Greenland_Ice_Sheet_cci): Greenland Gravimetric Mass Balance from GRACE data, derived by DTU Space,  v1.4",
         "verification_flags": [
-            "open"
+            "open",
+            "write_zarr"
         ]
     },
     "esacci.ICESHEETS.yr.Unspecified.GMB.GRACE-instrument.GRACE.UNSPECIFIED.1-5.greenland_gmb_mass_trends": {
@@ -25,6 +26,206 @@
         "title": "ESA Greenland Ice Sheet Climate Change Initiative (Greenland_Ice_Sheet_cci): Greenland Gravimetric Mass Balance from GRACE data (CSR RL06), derived by DTU Space, v1.5",
         "verification_flags": [
             "open"
+        ]
+    },
+    "esacci.OC.5-days.L3S.CHLOR_A.multi-sensor.multi-platform.MERGED.6-0.sinusoidal": {
+        "data_type": "vectordatacube",
+        "title": "ESA Ocean Colour Climate Change Initiative (Ocean_Colour_cci): Global chlorophyll-a data products gridded on a sinusoidal projection at 4km resolution, Version 6.0",
+        "verification_flags": [
+            "open",
+            "write_zarr"
+        ]
+    },
+    "esacci.OC.5-days.L3S.IOP.multi-sensor.multi-platform.MERGED.6-0.sinusoidal": {
+        "data_type": "vectordatacube",
+        "title": "ESA Ocean Colour Climate Change Initiative (Ocean_Colour_cci): Global dataset of inherent optical properties (IOP) gridded on a sinusoidal projection at 4km resolution, Version 6.0",
+        "verification_flags": [
+            "open",
+            "write_zarr"
+        ]
+    },
+    "esacci.OC.5-days.L3S.K_490.multi-sensor.multi-platform.MERGED.6-0.sinusoidal": {
+        "data_type": "vectordatacube",
+        "title": "ESA Ocean Colour Climate Change Initiative (Ocean_Colour_cci): Global attenuation coefficient for downwelling irradiance (Kd490) gridded on a sinusoidal projection at 4km resolution, Version 6.0",
+        "verification_flags": [
+            "open",
+            "write_zarr"
+        ]
+    },
+    "esacci.OC.5-days.L3S.OC_PRODUCTS.multi-sensor.multi-platform.MERGED.6-0.sinusoidal": {
+        "data_type": "vectordatacube",
+        "title": "ESA Ocean Colour Climate Change Initiative (Ocean_Colour_cci): Global ocean colour data products gridded on a sinusoidal projection (All Products) at 4km resolution, Version 6.0",
+        "verification_flags": [
+            "open",
+            "write_zarr"
+        ]
+    },
+    "esacci.OC.5-days.L3S.RRS.multi-sensor.multi-platform.MERGED.6-0.sinusoidal": {
+        "data_type": "vectordatacube",
+        "title": "ESA Ocean Colour Climate Change Initiative (Ocean_Colour_cci): Global remote sensing reflectance gridded on a sinusoidal projection at 4km resolution, Version 6.0",
+        "verification_flags": [
+            "open",
+            "write_zarr"
+        ]
+    },
+    "esacci.OC.8-days.L3S.CHLOR_A.multi-sensor.multi-platform.MERGED.6-0.sinusoidal": {
+        "data_type": "vectordatacube",
+        "title": "ESA Ocean Colour Climate Change Initiative (Ocean_Colour_cci): Global chlorophyll-a data products gridded on a sinusoidal projection at 4km resolution, Version 6.0",
+        "verification_flags": [
+            "open",
+            "write_zarr"
+        ]
+    },
+    "esacci.OC.8-days.L3S.IOP.multi-sensor.multi-platform.MERGED.6-0.sinusoidal": {
+        "data_type": "vectordatacube",
+        "title": "ESA Ocean Colour Climate Change Initiative (Ocean_Colour_cci): Global dataset of inherent optical properties (IOP) gridded on a sinusoidal projection at 4km resolution, Version 6.0",
+        "verification_flags": [
+            "open",
+            "write_zarr"
+        ]
+    },
+    "esacci.OC.8-days.L3S.K_490.multi-sensor.multi-platform.MERGED.6-0.sinusoidal": {
+        "data_type": "vectordatacube",
+        "title": "ESA Ocean Colour Climate Change Initiative (Ocean_Colour_cci): Global attenuation coefficient for downwelling irradiance (Kd490) gridded on a sinusoidal projection at 4km resolution, Version 6.0",
+        "verification_flags": [
+            "open",
+            "write_zarr"
+        ]
+    },
+    "esacci.OC.8-days.L3S.OC_PRODUCTS.multi-sensor.multi-platform.MERGED.6-0.sinusoidal": {
+        "data_type": "vectordatacube",
+        "title": "ESA Ocean Colour Climate Change Initiative (Ocean_Colour_cci): Global ocean colour data products gridded on a sinusoidal projection (All Products) at 4km resolution, Version 6.0",
+        "verification_flags": [
+            "open",
+            "write_zarr"
+        ]
+    },
+    "esacci.OC.8-days.L3S.RRS.multi-sensor.multi-platform.MERGED.6-0.sinusoidal": {
+        "data_type": "vectordatacube",
+        "title": "ESA Ocean Colour Climate Change Initiative (Ocean_Colour_cci): Global remote sensing reflectance gridded on a sinusoidal projection at 4km resolution, Version 6.0",
+        "verification_flags": [
+            "open",
+            "write_zarr"
+        ]
+    },
+    "esacci.OC.day.L3S.CHLOR_A.multi-sensor.multi-platform.MERGED.6-0.sinusoidal": {
+        "data_type": "vectordatacube",
+        "title": "ESA Ocean Colour Climate Change Initiative (Ocean_Colour_cci): Global chlorophyll-a data products gridded on a sinusoidal projection at 4km resolution, Version 6.0",
+        "verification_flags": [
+            "open",
+            "write_zarr"
+        ]
+    },
+    "esacci.OC.day.L3S.IOP.multi-sensor.multi-platform.MERGED.6-0.sinusoidal": {
+        "data_type": "vectordatacube",
+        "title": "ESA Ocean Colour Climate Change Initiative (Ocean_Colour_cci): Global dataset of inherent optical properties (IOP) gridded on a sinusoidal projection at 4km resolution, Version 6.0",
+        "verification_flags": [
+            "open",
+            "write_zarr"
+        ]
+    },
+    "esacci.OC.day.L3S.K_490.multi-sensor.multi-platform.MERGED.6-0.sinusoidal": {
+        "data_type": "vectordatacube",
+        "title": "ESA Ocean Colour Climate Change Initiative (Ocean_Colour_cci): Global attenuation coefficient for downwelling irradiance (Kd490) gridded on a sinusoidal projection at 4km resolution, Version 6.0",
+        "verification_flags": [
+            "open",
+            "write_zarr"
+        ]
+    },
+    "esacci.OC.day.L3S.OC_PRODUCTS.multi-sensor.multi-platform.MERGED.6-0.sinusoidal": {
+        "data_type": "vectordatacube",
+        "title": "ESA Ocean Colour Climate Change Initiative (Ocean_Colour_cci): Global ocean colour data products gridded on a sinusoidal projection (All Products) at 4km resolution, Version 6.0",
+        "verification_flags": [
+            "open",
+            "write_zarr"
+        ]
+    },
+    "esacci.OC.day.L3S.RRS.multi-sensor.multi-platform.MERGED.6-0.sinusoidal": {
+        "data_type": "vectordatacube",
+        "title": "ESA Ocean Colour Climate Change Initiative (Ocean_Colour_cci): Global remote sensing reflectance gridded on a sinusoidal projection at 4km resolution, Version 6.0",
+        "verification_flags": [
+            "open",
+            "write_zarr"
+        ]
+    },
+    "esacci.OC.mon.L3S.CHLOR_A.multi-sensor.multi-platform.MERGED.6-0.sinusoidal": {
+        "data_type": "vectordatacube",
+        "title": "ESA Ocean Colour Climate Change Initiative (Ocean_Colour_cci): Global chlorophyll-a data products gridded on a sinusoidal projection at 4km resolution, Version 6.0",
+        "verification_flags": [
+            "open",
+            "write_zarr"
+        ]
+    },
+    "esacci.OC.mon.L3S.IOP.multi-sensor.multi-platform.MERGED.6-0.sinusoidal": {
+        "data_type": "vectordatacube",
+        "title": "ESA Ocean Colour Climate Change Initiative (Ocean_Colour_cci): Global dataset of inherent optical properties (IOP) gridded on a sinusoidal projection at 4km resolution, Version 6.0",
+        "verification_flags": [
+            "open",
+            "write_zarr"
+        ]
+    },
+    "esacci.OC.mon.L3S.K_490.multi-sensor.multi-platform.MERGED.6-0.sinusoidal": {
+        "data_type": "vectordatacube",
+        "title": "ESA Ocean Colour Climate Change Initiative (Ocean_Colour_cci): Global attenuation coefficient for downwelling irradiance (Kd490) gridded on a sinusoidal projection at 4km resolution, Version 6.0",
+        "verification_flags": [
+            "open",
+            "write_zarr"
+        ]
+    },
+    "esacci.OC.mon.L3S.OC_PRODUCTS.multi-sensor.multi-platform.MERGED.6-0.sinusoidal": {
+        "data_type": "vectordatacube",
+        "title": "ESA Ocean Colour Climate Change Initiative (Ocean_Colour_cci): Global ocean colour data products gridded on a sinusoidal projection (All Products) at 4km resolution, Version 6.0",
+        "verification_flags": [
+            "open",
+            "write_zarr"
+        ]
+    },
+    "esacci.OC.mon.L3S.RRS.multi-sensor.multi-platform.MERGED.6-0.sinusoidal": {
+        "data_type": "vectordatacube",
+        "title": "ESA Ocean Colour Climate Change Initiative (Ocean_Colour_cci): Global remote sensing reflectance gridded on a sinusoidal projection at 4km resolution, Version 6.0",
+        "verification_flags": [
+            "open",
+            "write_zarr"
+        ]
+    },
+    "esacci.OC.yr.L3S.CHLOR_A.multi-sensor.multi-platform.MERGED.6-0.sinusoidal": {
+        "data_type": "vectordatacube",
+        "title": "ESA Ocean Colour Climate Change Initiative (Ocean_Colour_cci): Global chlorophyll-a data products gridded on a sinusoidal projection at 4km resolution, Version 6.0",
+        "verification_flags": [
+            "open",
+            "write_zarr"
+        ]
+    },
+    "esacci.OC.yr.L3S.IOP.multi-sensor.multi-platform.MERGED.6-0.sinusoidal": {
+        "data_type": "vectordatacube",
+        "title": "ESA Ocean Colour Climate Change Initiative (Ocean_Colour_cci): Global dataset of inherent optical properties (IOP) gridded on a sinusoidal projection at 4km resolution, Version 6.0",
+        "verification_flags": [
+            "open",
+            "write_zarr"
+        ]
+    },
+    "esacci.OC.yr.L3S.K_490.multi-sensor.multi-platform.MERGED.6-0.sinusoidal": {
+        "data_type": "vectordatacube",
+        "title": "ESA Ocean Colour Climate Change Initiative (Ocean_Colour_cci): Global attenuation coefficient for downwelling irradiance (Kd490) gridded on a sinusoidal projection at 4km resolution, Version 6.0",
+        "verification_flags": [
+            "open",
+            "write_zarr"
+        ]
+    },
+    "esacci.OC.yr.L3S.OC_PRODUCTS.multi-sensor.multi-platform.MERGED.6-0.sinusoidal": {
+        "data_type": "vectordatacube",
+        "title": "ESA Ocean Colour Climate Change Initiative (Ocean_Colour_cci): Global ocean colour data products gridded on a sinusoidal projection (All Products) at 4km resolution, Version 6.0",
+        "verification_flags": [
+            "open",
+            "write_zarr"
+        ]
+    },
+    "esacci.OC.yr.L3S.RRS.multi-sensor.multi-platform.MERGED.6-0.sinusoidal": {
+        "data_type": "vectordatacube",
+        "title": "ESA Ocean Colour Climate Change Initiative (Ocean_Colour_cci): Global remote sensing reflectance gridded on a sinusoidal projection at 4km resolution, Version 6.0",
+        "verification_flags": [
+            "open",
+            "write_zarr"
         ]
     },
     "esacci.SEALEVEL.10-days.IND.MSLTR.multi-sensor.multi-platform.MERGED.3-0.AZORES": {
@@ -131,49 +332,56 @@
         "data_type": "vectordatacube",
         "title": "ESA Sea Level Climate Change Initiative (Sea_Level_cci): New network of virtual altimetry stations for measuring sea level along the world coastlines from 2002 to 2019, v2.2",
         "verification_flags": [
-            "open"
+            "open",
+            "write_zarr"
         ]
     },
     "esacci.SEALEVEL.mon.IND.MSLTR.multi-sensor.multi-platform.MERGED.2-2.BENGUELA": {
         "data_type": "vectordatacube",
         "title": "ESA Sea Level Climate Change Initiative (Sea_Level_cci): New network of virtual altimetry stations for measuring sea level along the world coastlines from 2002 to 2019, v2.2",
         "verification_flags": [
-            "open"
+            "open",
+            "write_zarr"
         ]
     },
     "esacci.SEALEVEL.mon.IND.MSLTR.multi-sensor.multi-platform.MERGED.2-2.CARIBBEAN": {
         "data_type": "vectordatacube",
         "title": "ESA Sea Level Climate Change Initiative (Sea_Level_cci): New network of virtual altimetry stations for measuring sea level along the world coastlines from 2002 to 2019, v2.2",
         "verification_flags": [
-            "open"
+            "open",
+            "write_zarr"
         ]
     },
     "esacci.SEALEVEL.mon.IND.MSLTR.multi-sensor.multi-platform.MERGED.2-2.GULFSTREAM": {
         "data_type": "vectordatacube",
         "title": "ESA Sea Level Climate Change Initiative (Sea_Level_cci): New network of virtual altimetry stations for measuring sea level along the world coastlines from 2002 to 2019, v2.2",
         "verification_flags": [
-            "open"
+            "open",
+            "write_zarr"
         ]
     },
     "esacci.SEALEVEL.mon.IND.MSLTR.multi-sensor.multi-platform.MERGED.2-2.HUMBOLDT": {
         "data_type": "vectordatacube",
         "title": "ESA Sea Level Climate Change Initiative (Sea_Level_cci): New network of virtual altimetry stations for measuring sea level along the world coastlines from 2002 to 2019, v2.2",
         "verification_flags": [
-            "open"
+            "open",
+            "write_zarr"
         ]
     },
     "esacci.SEALEVEL.mon.IND.MSLTR.multi-sensor.multi-platform.MERGED.2-2.MED_SEA": {
         "data_type": "vectordatacube",
         "title": "ESA Sea Level Climate Change Initiative (Sea_Level_cci): New network of virtual altimetry stations for measuring sea level along the world coastlines from 2002 to 2019, v2.2",
         "verification_flags": [
-            "open"
+            "open",
+            "write_zarr"
         ]
     },
     "esacci.SEALEVEL.mon.IND.MSLTR.multi-sensor.multi-platform.MERGED.2-2.NE_ATL": {
         "data_type": "vectordatacube",
         "title": "ESA Sea Level Climate Change Initiative (Sea_Level_cci): New network of virtual altimetry stations for measuring sea level along the world coastlines from 2002 to 2019, v2.2",
         "verification_flags": [
-            "open"
+            "open",
+            "write_zarr"
         ]
     },
     "esacci.SEALEVEL.mon.IND.MSLTR.multi-sensor.multi-platform.MERGED.2-2.N_INDIAN": {
@@ -187,7 +395,8 @@
         "data_type": "vectordatacube",
         "title": "ESA Sea Level Climate Change Initiative (Sea_Level_cci): New network of virtual altimetry stations for measuring sea level along the world coastlines from 2002 to 2019, v2.2",
         "verification_flags": [
-            "open"
+            "open",
+            "write_zarr"
         ]
     },
     "esacci.SEALEVEL.mon.IND.MSLTR.multi-sensor.multi-platform.MERGED.2-2.SE_ASIA": {
