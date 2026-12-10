@@ -899,9 +899,11 @@ class CciChunkStore(RemoteChunkStore):
 
     def get_all_variable_names(self) -> List[str]:
         var_names = [variable['var_id'] for variable in self._metadata['variables']]
-        if len(var_names) == 0:
-            var_names = [k for k, v in self._metadata.get("variable_infos", {}).items()]
-        return var_names
+        if self._cci_cdc.get_data_type() == "vectordatacube":
+            # The geometry coordinate replaces these two source variables.
+            point_coords = {self._metadata.get("lat_var"), self._metadata.get("lon_var")}
+            var_names = [name for name in var_names if name not in point_coords]
+        return var_names or list(self._metadata.get("variable_infos", {}))
 
     def get_dimensions(self) -> Dict[str, int]:
         return copy.copy(self._metadata['dimensions'])
@@ -1023,8 +1025,9 @@ class CciChunkStore(RemoteChunkStore):
         # as additional first dimension
         if len(chunk_index) > len(chunk_sizes):
             offset = 1
+        vector_time_dimension = self._metadata.get("vector_time_dimension")
         for i, var_dimension in enumerate(var_dimensions):
-            if var_dimension == 'time':
+            if var_dimension in ("time", vector_time_dimension):
                 dim_indexes.append(slice(0, self._time_chunking))
                 continue
             dim_size = self._dimensions.get(var_dimension, -1)

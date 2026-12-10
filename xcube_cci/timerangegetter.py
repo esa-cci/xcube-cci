@@ -66,6 +66,11 @@ class TimeRangeGetter:
                            self.get_default_time_range(dataset_id)))
         ecv = dataset_id.split('.')[1]
         time_period = dataset_id.split('.')[2]
+        concat_dim = self._metadata.get("vector_concat_dimension")
+        if concat_dim is not None and concat_dim == self._metadata.get("vector_time_dimension"):
+            return self._cci_cdc.get_time_ranges_from_data(
+                dataset_id, iso_start_time, iso_end_time
+            )
         if time_period == 'day':
             start_time = datetime(year=start_time.year, month=start_time.month,
                                   day=start_time.day)

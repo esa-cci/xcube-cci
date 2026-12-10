@@ -97,7 +97,7 @@ _DTYPES_TO_DTYPES_WITH_MORE_BYTES = {
     'float32': 'float32',
     'float64': 'float64'
 }
-_VECTOR_DATACUBE_CHUNKING = 2048 * 2048
+_VECTOR_DATACUBE_CHUNKING = 65536
 
 _FEATURE_START_TIME = 0
 _FEATURE_END_TIME = 1
@@ -390,6 +390,7 @@ class CciOdp:
         self._session_executor = SessionExecutor(user_agent)
         self._odp_connector = OdpConnector(user_agent, endpoint_description_url)
         self._vector_offsets = {}
+        self._vector_features = {}
         self._tar_to_tif = {}
         self._tif_to_array = {}
         self._drs_ids = drs_ids
@@ -894,12 +895,10 @@ class CciOdp:
                 else:
                     var_data[var_name]['data'] = []
             elif var_name == "geometry" and self._data_type == "vectordatacube":
-                size = 1
-                for dim_size in variable_dict[var_name]:
-                    size *= dim_size
+                geometry_info = self._data_sources[dataset_name]["variable_infos"]["geometry"]
                 var_data[var_name] = dict(
-                    size=size,
-                    chunkSize=_VECTOR_DATACUBE_CHUNKING,
+                    size=geometry_info["size"],
+                    chunkSize=geometry_info["file_chunk_sizes"][0],
                     data=[]
                 )
             else:
@@ -1127,7 +1126,11 @@ class CciOdp:
             raise DataStoreError(str(ve))
         ds = self._data_sources[dataset_name]
         # TODO find better criterion
-        if time_chunking > 1 and (ds["ecv"] == "BIOMASS" or ds["ecv"] == "ICESHEETS"):
+        concat_dim = ds.get("vector_concat_dimension")
+        if time_chunking > 1 and (
+            ds["ecv"] in ("BIOMASS", "ICESHEETS")
+            or (concat_dim is not None and concat_dim == ds.get("vector_time_dimension"))
+        ):
             time_bnds_dim_name = "time_bnds"
             time_dim_name = ds.get("time_coord_name", "time")
             request_time_ranges = []
@@ -1245,50 +1248,61 @@ class CciOdp:
             self, session, dataset, data_source, geom_var_name, ds_dim_indexes
     ):
         var_name = data_source[geom_var_name]
-        data_type = [d for d in data_source.get('variables', {})
-                     if d["var_id"] == var_name][0].get("data_type")
-        data = await self._get_data_from_opendap_dataset(
+        return await self._get_data_from_opendap_dataset(
             dataset, session, var_name, ds_dim_indexes
         )
-        return np.asarray(data, dtype=data_type)
 
     async def _get_vectordatacube_chunk(
             self, session, request: Dict, dim_indexes: Tuple, to_bytes: bool = True
     ) -> Optional[bytes]:
         var_name = request.get('varNames')[0]
         drsId = request.get('drsId')
-        vector_offsets = self._vector_offsets[drsId]
         await self._ensure_all_info_in_data_sources(session, [drsId])
         data_source = self._data_sources[drsId]
-        dimensions = (data_source.get('variable_infos', {}).
-                      get(var_name, {}).get('file_dimensions'))
-        geometry_index = dimensions.index(data_source.get("geometry_dimension"))
-        geom_start_index = dim_indexes[geometry_index].start
-        geom_stop_index = dim_indexes[geometry_index].stop
-        start = bisect.bisect_right(
-            [vo[0] for vo in vector_offsets], geom_start_index
-        ) - 1
-        end = bisect.bisect_right(
-            [vo[0] for vo in vector_offsets], geom_stop_index
-        ) - 1
-        res = None
-        for i in range(start, end + 1):
-            vo = vector_offsets[i]
-            geom_dim_start_index = max(0, geom_start_index - vo[0])
-            geom_dim_stop_index = min(geom_stop_index, vo[1]) - vo[0]
-            if geom_dim_start_index == geom_dim_stop_index:
-                continue
-            opendap_url = vo[2]
-            dataset = await self._get_opendap_dataset(session, opendap_url)
-            ds_dim_index_list = []
-            for i, di in enumerate(dim_indexes):
-                if i == geometry_index:
-                    ds_dim_index_list.append(
-                        slice(geom_dim_start_index, geom_dim_stop_index)
-                    )
+        info = data_source["variable_infos"][var_name]
+        dimensions = info["file_dimensions"]
+        geometry_dim = data_source["geometry_dimension"]
+        geometry_index = dimensions.index(geometry_dim) if geometry_dim in dimensions else None
+        concat_dim = data_source["vector_concat_dimension"]
+        features = self._vector_features[drsId]
+        if concat_dim == geometry_dim and geometry_index is not None:
+            geom_slice = dim_indexes[geometry_index]
+            offsets = self._vector_offsets[drsId]
+            start = bisect.bisect_right(
+                offsets, geom_slice.start, key=lambda offset: offset[0]
+            ) - 1
+            sources = []
+            for file_start, file_end, url in offsets[max(0, start):]:
+                if file_start >= geom_slice.stop:
+                    break
+                local_slice = slice(max(file_start, geom_slice.start) - file_start,
+                                    min(file_end, geom_slice.stop) - file_start)
+                if local_slice.start < local_slice.stop:
+                    indexes = list(dim_indexes)
+                    indexes[geometry_index] = local_slice
+                    sources.append((url, tuple(indexes)))
+        else:
+            url = features[0][_FEATURE_URL]
+            if concat_dim is not None and concat_dim != geometry_dim and concat_dim in dimensions:
+                start = pd.Timestamp(request["startDate"])
+                end = pd.Timestamp(request["endDate"])
+                # Use the exact interval when the chunk store takes time ranges
+                # directly from the feature list (including instantaneous files).
+                index = bisect.bisect_left(
+                    features, start, key=lambda f: f[_FEATURE_START_TIME]
+                )
+                if index < len(features) and features[index][:_FEATURE_URL] == (start, end):
+                    url = features[index][_FEATURE_URL]
                 else:
-                    ds_dim_index_list.append(di)
-            ds_dim_indexes = tuple(ds_dim_index_list)
+                    url = await self._get_data_url(session, request, ".nc")
+                if url is None:
+                    return None
+            sources = [(url, dim_indexes)]
+        arrays = []
+        for url, ds_dim_indexes in sources:
+            dataset = await self._get_opendap_dataset(session, url)
+            if dataset is None:
+                return None
             if var_name == "geometry":
                 lat_data = await self.get_geometry_data(
                     session, dataset, data_source, "lat_var", ds_dim_indexes
@@ -1296,6 +1310,8 @@ class CciOdp:
                 lon_data = await self.get_geometry_data(
                     session, dataset, data_source, "lon_var", ds_dim_indexes
                 )
+                if lat_data is None or lon_data is None:
+                    return None
                 lat_lon_data = np.array((lon_data, lat_data)).T
                 geometry_data = [mapping(Point(ll)) for ll in lat_lon_data]
                 np_array = np.asarray(geometry_data, dtype=object)
@@ -1305,36 +1321,28 @@ class CciOdp:
                 data = await self._get_data_from_opendap_dataset(
                     dataset, session, var_name, ds_dim_indexes
                 )
+                if data is None:
+                    return None
                 np_array = np.asarray(data, dtype=data_type)
-            if res is None:
-                res = np_array
-            else:
-                res = np.append(res, np_array)
-        if to_bytes:
-            if var_name == "geometry":
-                if len(res) < _VECTOR_DATACUBE_CHUNKING:
-                    to_fill = _VECTOR_DATACUBE_CHUNKING - len(res)
-                    nones = [None] * to_fill
-                    res = np.append(res, np.array(nones))
-                codec = numcodecs.JSON()
-                return codec.encode(res)
-            else:
-                if res.shape[geometry_index] < _VECTOR_DATACUBE_CHUNKING:
-                    fill_size = _VECTOR_DATACUBE_CHUNKING - res.shape[geometry_index]
-                    padding = []
-                    for i in range(len(res.shape)):
-                        if i == geometry_index:
-                            padding.append((0, fill_size))
-                        else:
-                            padding.append((0, 0))
-                    padding = tuple(padding)
-                    fill_value = (
-                        data_source.get("variable_infos", {}).get(var_name, {}).
-                        get("fill_value", np.nan)
-                    )
-                    res = np.pad(res, pad_width=padding, constant_values=fill_value)
-                return res.flatten().tobytes()
-        return res
+            arrays.append(np_array)
+        if not arrays:
+            return None
+        res = arrays[0] if len(arrays) == 1 else np.concatenate(arrays, axis=geometry_index)
+        if not to_bytes:
+            return res
+        if var_name == "geometry":
+            padding = info["file_chunk_sizes"][0] - len(res)
+            if padding > 0:
+                res = np.pad(res, (0, padding), constant_values=None)
+            return numcodecs.JSON().encode(res)
+        if geometry_index is not None:
+            padding = info["file_chunk_sizes"][geometry_index] - res.shape[geometry_index]
+            if padding > 0:
+                pad_width = [(0, 0)] * res.ndim
+                pad_width[geometry_index] = (0, padding)
+                fill_value = info.get("fill_value")
+                res = np.pad(res, pad_width, constant_values=0 if fill_value is None else fill_value)
+        return res.tobytes()
 
     async def _get_dataset_chunk(
             self, session, request: Dict, dim_indexes: Tuple, to_bytes: bool = True
@@ -1630,90 +1638,120 @@ class CciOdp:
                             time_coord_name = potential_time_name
                             break
                 data_source["time_coord_name"] = time_coord_name
-                dimensions[time_dim_name] = (
-                        time_dimension_size * data_source["time_chunking"])
-                for variable_info in variable_infos.values():
-                    if time_dim_name in variable_info['dimensions']:
-                        time_index = variable_info['dimensions'].index(time_dim_name)
-                        if 'shape' in variable_info:
-                            variable_info['shape'][time_index] = \
-                                dimensions[time_dim_name]
-                            variable_info['size'] = np.prod(variable_info['shape'])
+                if self._data_type != "vectordatacube":
+                    dimensions[time_dim_name] = (
+                            time_dimension_size * data_source["time_chunking"])
+                    for variable_info in variable_infos.values():
+                        if time_dim_name in variable_info['dimensions']:
+                            time_index = variable_info['dimensions'].index(time_dim_name)
+                            if 'shape' in variable_info:
+                                variable_info['shape'][time_index] = \
+                                    dimensions[time_dim_name]
+                                variable_info['size'] = np.prod(variable_info['shape'])
         data_source['dimensions'] = dimensions
         data_source['variable_infos'] = variable_infos
-        data_source['attributes'] = attributes
         if self._data_type == "vectordatacube":
-            start_time = data_source.get("temporal_coverage_start")
-            end_time = data_source.get("temporal_coverage_end")
-            non_time_dimension = [dim for dim in dimensions if not dim == time_dim_name][0]
-            num_geometries = await self._count_geometries(
-                session, dataset_id, dataset_name, start_time, end_time,
-                non_time_dimension
+            await self._set_vector_geometry(
+                session, dataset_id, dataset_name, data_source, time_dim_name
             )
-            data_source["dimensions"][non_time_dimension] = num_geometries
-            data_source["geometry_dimension"] = non_time_dimension
-            for variable_name, var_dict in variable_infos.items():
-                if non_time_dimension in var_dict.get("dimensions"):
-                    index = var_dict.get("dimensions").index(non_time_dimension)
-                    if "shape" in var_dict:
-                        data_source["variable_infos"][variable_name]["shape"][index] \
-                            = num_geometries
-                        data_source["variable_infos"][variable_name]["size"] = \
-                            sum(data_source["variable_infos"][variable_name]["shape"])
-                    if len(var_dict.get("dimensions")) > 1:
-                        data_source["variable_infos"][variable_name]["chunk_sizes"][index] \
-                            = _VECTOR_DATACUBE_CHUNKING
-                        data_source["variable_infos"][variable_name]["file_chunk_sizes"][index] \
-                            = _VECTOR_DATACUBE_CHUNKING
-                    else:
-                        data_source["variable_infos"][variable_name]["chunk_sizes"] \
-                                = _VECTOR_DATACUBE_CHUNKING
-                        data_source["variable_infos"][variable_name]["file_chunk_sizes"] \
-                                = _VECTOR_DATACUBE_CHUNKING
-            lat_lons = [("lat", "lon"), ("latitude", "longitude")]
-            for lat_lon in lat_lons:
-                data_source["lat_var"] = lat_lon[0]
-                data_source["lon_var"] = lat_lon[1]
-                if lat_lon[0] in variable_infos.keys() \
-                        and lat_lon[1] in variable_infos.keys():
-                    var_info = variable_infos.pop(lat_lon[0])
-                    variable_infos["geometry"] = dict(
-                        standard_name="geometry",
-                        long_name="geometry",
-                        dimensions=var_info.get('dimensions'),
-                        file_dimensions=var_info.get('file_dimensions'),
-                        size=var_info.get('size'),
-                        shape=var_info.get('shape'),
-                        chunk_sizes=[_VECTOR_DATACUBE_CHUNKING],
-                        file_chunk_sizes=[_VECTOR_DATACUBE_CHUNKING],
-                        data_type="object"
-                    )
-                    variable_infos.pop(lat_lon[1])
-                    break
+        data_source['attributes'] = attributes
 
-    async def _count_geometries(
-            self, session, dataset_id, dataset_name, start_time, end_time,
-            non_time_dimension
+    async def _set_vector_geometry(
+            self, session, dataset_id, dataset_name, data_source, time_dim_name
     ):
-        request = dict(parentIdentifier=dataset_id,
-                       startDate=start_time,
-                       endDate=end_time,
-                       drsId=dataset_name,
-                       fileFormat='.nc')
-        feature_list = await self._get_feature_list(session, request, '.nc')
-        search_string = f"{non_time_dimension} = "
+        features = await self._get_feature_list(
+            session,
+            dict(parentIdentifier=dataset_id, drsId=dataset_name,
+                 startDate=data_source["temporal_coverage_start"],
+                 endDate=data_source["temporal_coverage_end"]),
+            ".nc",
+        )
+        if not features:
+            raise DataStoreError(f"No NetCDF files found for {dataset_name}")
+        features = sorted(features, key=lambda feature: feature[_FEATURE_START_TIME])
+        intervals = [(f[_FEATURE_START_TIME], f[_FEATURE_END_TIME]) for f in features]
+        spatial = len(features) > 1 and len(set(intervals)) == 1
+        if not spatial and (
+            len(set(intervals)) != len(intervals)
+            or any(left[1] > right[0] for left, right in zip(intervals, intervals[1:]))
+        ):
+            raise DataStoreError(f"Cannot infer the concatenation axis for {dataset_name}")
+
+        variable_infos = data_source["variable_infos"]
+        dimensions = data_source["dimensions"]
+        for lat_name, lon_name in (("lat", "lon"), ("latitude", "longitude")):
+            if lat_name in variable_infos and lon_name in variable_infos:
+                break
+        else:
+            raise DataStoreError(f"No latitude and longitude variables for {dataset_name}")
+
+        geometry_dims = variable_infos[lat_name]["dimensions"]
+        if (len(geometry_dims) != 1 or geometry_dims[0] == time_dim_name
+                or variable_infos[lon_name]["dimensions"] != geometry_dims):
+            raise DataStoreError(f"Expected a shared one-dimensional geometry axis for {dataset_name}")
+        geometry_dim = geometry_dims[0]
+        num_geometries = dimensions[geometry_dim]
+        if spatial:
+            num_geometries = await self._count_geometries(
+                session, dataset_name, features, geometry_dim
+            )
+        dimensions[geometry_dim] = num_geometries
+        geometry_chunk_size = max(1, min(_VECTOR_DATACUBE_CHUNKING, num_geometries))
+        dimensions[time_dim_name] = data_source["time_chunking"] * (
+            1 if spatial else len(features)
+        )
+        data_source["geometry_dimension"] = geometry_dim
+        data_source["vector_time_dimension"] = time_dim_name
+        data_source["vector_concat_dimension"] = (
+            geometry_dim if spatial else time_dim_name if len(features) > 1 else None
+        )
+        data_source["lat_var"] = lat_name
+        data_source["lon_var"] = lon_name
+        for info in variable_infos.values():
+            var_dims = info["dimensions"]
+            if not var_dims:
+                continue
+            info["shape"] = [dimensions[dim] for dim in var_dims]
+            info["size"] = math.prod(info["shape"])
+            if geometry_dim in var_dims:
+                axis = var_dims.index(geometry_dim)
+                for key in ("chunk_sizes", "file_chunk_sizes"):
+                    chunks = info[key]
+                    if isinstance(chunks, int):
+                        chunks = [chunks]
+                    else:
+                        chunks = list(chunks)
+                    chunks[axis] = geometry_chunk_size
+                    info[key] = chunks
+        variable_infos["geometry"] = dict(
+            standard_name="geometry",
+            long_name="geometry",
+            dimensions=[geometry_dim],
+            file_dimensions=[geometry_dim],
+            size=num_geometries,
+            shape=[num_geometries],
+            chunk_sizes=[geometry_chunk_size],
+            file_chunk_sizes=[geometry_chunk_size],
+            data_type="object",
+        )
+        variable_infos.pop(lat_name)
+        variable_infos.pop(lon_name)
+        self._vector_features[dataset_name] = features
+
+    async def _count_geometries(self, session, dataset_name, features, dimension):
+        search_string = f"{dimension} = "
         offsets = []
         offset = 0
-        for feature in feature_list:
+        for feature in features:
             opendap_url = feature[_FEATURE_URL]
             res_dict = {}
             await self._get_content_from_opendap_url(
                 opendap_url, 'dds', res_dict, session
             )
-            index = res_dict.get("dds").index(search_string)
-            sub_dds = res_dict.get("dds")[index + len(search_string):]
+            index = res_dict["dds"].index(search_string)
+            sub_dds = res_dict["dds"][index + len(search_string):]
             next_offset = offset + int(sub_dds[:sub_dds.index("]")])
-            offsets.append([offset, next_offset, opendap_url])
+            offsets.append((offset, next_offset, opendap_url))
             offset = next_offset
         self._vector_offsets[dataset_name] = offsets
         return offset
