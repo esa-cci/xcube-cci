@@ -5,6 +5,11 @@
 * Use times from filename when catalogue date property appears to be wrong 
   [#75](https://github.com/dcs4cop/xcube-cci/issues/75)
 * Improved determination of coordinates [#77](https://github.com/dcs4cop/xcube-cci/issues/77)
+* Improved handling of Vector Data Cubes:
+  * Access to coordinates is lazy, which decreases time required for opening data
+  * writing to zarr is now enabled
+* Sinusoidal Ocean Colour Datasets are read as VectorDataCubes
+* Updated list of data states
 
 ## Changes in 0.14.2
 
