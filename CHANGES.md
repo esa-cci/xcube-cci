@@ -1,4 +1,4 @@
-## Changes in 0.14.3 (in development)
+## Changes in 0.14.3
 
 * Fix retrieval of time slices: For certain datasets, data from adjacent time steps were retrieved 
   [#74](https://github.com/esa-cci/xcube-cci/issues/74)
