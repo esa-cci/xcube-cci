@@ -797,7 +797,8 @@ class CciOdpVectorDataCubeOpener(CciOdpDataOpener):
             data_vars={name: var.variable for name, var in ds.data_vars.items()},
             coords=ds.coords,
             attrs=ds.attrs,
-        ).set_xindex("geometry", LazyGeometryIndex)
+        )
+        cube = cube.set_xindex("geometry", LazyGeometryIndex, crs="EPSG:4326")
         cube.encoding = ds.encoding
         cube.set_close(ds.close)
         cube.zarr_store.set(chunk_store)
