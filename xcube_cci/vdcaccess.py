@@ -113,9 +113,27 @@ class LazyGeometryIndex(xvec.GeometryIndex):
         return f"{type(self).__name__}(size={self._geometry.size}, crs={self.crs})"
 
 
+class _VectorDataCubeXvecAccessor(xvec.XvecAccessor):
+    def encode_cf(self) -> xarray.Dataset:
+        cube = self._obj
+        # CF geometry encoding needs NumPy geometry arrays. Load only the
+        # indexed geometry coordinates, and leave the original cube lazy.
+        for name, index in self._obj.xindexes.items():
+            if isinstance(index, LazyGeometryIndex) and cube.coords[name].chunks:
+                geometry = cube.coords[name].variable.copy(deep=False).load()
+                cube = cube.drop_indexes(name).assign_coords({name: geometry})
+                cube = cube.set_xindex(name, LazyGeometryIndex, crs=index.crs)
+        return xvec.XvecAccessor(cube).encode_cf()
+
+
 class VectorDataCube(xarray.Dataset):
     """A wrapper class around an xarray Dataset to keep it separate."""
     __slots__ = ()
+
+    @property
+    def xvec(self):
+        return _VectorDataCubeXvecAccessor(self)
+
 
 VECTOR_DATA_CUBE_TYPE = DataType(
     VectorDataCube,
